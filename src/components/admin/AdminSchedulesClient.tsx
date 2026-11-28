@@ -103,26 +103,26 @@ export function AdminSchedulesClient() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold tracking-[0.14em] text-[#164B4F] uppercase">
+          <p className="text-xs font-semibold tracking-[0.14em] text-[#2E7D5B] uppercase">
             Schedule Management (Asia/Colombo)
           </p>
-          <h1 className="mt-1 text-2xl font-semibold text-[#183234]">
+          <h1 className="mt-1 text-2xl font-semibold text-[#163626]">
             Weekly Doctor Schedules &amp; Blocked Slots
           </h1>
-          <p className="mt-1 text-xs text-[#647775]">
+          <p className="mt-1 text-xs text-[#4C6B5B]">
             Changes made here update live availability in the public booking flow and doctor directory.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <label htmlFor="sched-doc-select" className="text-xs font-medium text-[#183234]">
+          <label htmlFor="sched-doc-select" className="text-xs font-medium text-[#163626]">
             Clinician:
           </label>
           <select
             id="sched-doc-select"
             value={doctor.id}
             onChange={(e) => setSelectedDoctorId(e.target.value)}
-            className="h-10 rounded-sm border border-[#DCE5E1] bg-white px-3 text-xs font-medium text-[#183234]"
+            className="h-10 rounded-sm border border-[#C7E0CC] bg-white px-3 text-xs font-medium text-[#163626]"
           >
             {doctors.map((d) => (
               <option key={d.id} value={d.id}>
@@ -139,7 +139,7 @@ export function AdminSchedulesClient() {
         className={`rounded-sm border p-4 text-xs ${
           scheduleConflicts.length > 0
             ? 'border-[#E4D1A7] bg-[#FBF4E4] text-[#785212]'
-            : 'border-[#B4CCC4] bg-[#E8F1EE] text-[#164B4F]'
+            : 'border-[#A7D3B1] bg-[#E1F2E4] text-[#2E7D5B]'
         }`}
       >
         <p className="font-semibold uppercase">
@@ -160,10 +160,10 @@ export function AdminSchedulesClient() {
       </section>
 
       {/* Working Hours & Days Configuration */}
-      <section className="rounded-sm border border-[#DCE5E1] bg-white p-5">
+      <section className="rounded-sm border border-[#C7E0CC] bg-white p-5">
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 className="text-xs font-semibold text-[#183234] uppercase">
+            <h2 className="text-xs font-semibold text-[#163626] uppercase">
               Working Days ({doctor.name})
             </h2>
             <div className="mt-3 flex flex-wrap gap-1.5">
@@ -177,8 +177,8 @@ export function AdminSchedulesClient() {
                     onClick={() => toggleDay(day)}
                     className={`rounded-sm border px-3 py-1.5 text-xs font-medium ${
                       active
-                        ? 'border-[#164B4F] bg-[#164B4F] text-white'
-                        : 'border-[#DCE5E1] bg-[#F7F8F5] text-[#647775]'
+                        ? 'border-[#2E7D5B] bg-[#2E7D5B] text-white'
+                        : 'border-[#C7E0CC] bg-[#F3FAF4] text-[#4C6B5B]'
                     }`}
                   >
                     {day}
@@ -190,7 +190,7 @@ export function AdminSchedulesClient() {
 
           <div className="grid grid-cols-3 gap-3 lg:col-span-7">
             <div>
-              <label htmlFor="sched-start" className="mb-1 block text-xs font-medium text-[#183234]">
+              <label htmlFor="sched-start" className="mb-1 block text-xs font-medium text-[#163626]">
                 Clinic Start
               </label>
               <input
@@ -204,11 +204,11 @@ export function AdminSchedulesClient() {
                     schedule: { ...doctor.schedule, startTime: e.target.value },
                   })
                 }
-                className="h-10 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-2.5 font-mono text-xs"
+                className="h-10 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-2.5 font-mono text-xs"
               />
             </div>
             <div>
-              <label htmlFor="sched-end" className="mb-1 block text-xs font-medium text-[#183234]">
+              <label htmlFor="sched-end" className="mb-1 block text-xs font-medium text-[#163626]">
                 Clinic End
               </label>
               <input
@@ -222,11 +222,11 @@ export function AdminSchedulesClient() {
                     schedule: { ...doctor.schedule, endTime: e.target.value },
                   })
                 }
-                className="h-10 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-2.5 font-mono text-xs"
+                className="h-10 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-2.5 font-mono text-xs"
               />
             </div>
             <div>
-              <label htmlFor="sched-dur" className="mb-1 block text-xs font-medium text-[#183234]">
+              <label htmlFor="sched-dur" className="mb-1 block text-xs font-medium text-[#163626]">
                 Slot Duration
               </label>
               <select
@@ -240,7 +240,7 @@ export function AdminSchedulesClient() {
                     },
                   })
                 }
-                className="h-10 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-2.5 text-xs"
+                className="h-10 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-2.5 text-xs"
               >
                 <option value={20}>20 min</option>
                 <option value={30}>30 min</option>
@@ -252,13 +252,13 @@ export function AdminSchedulesClient() {
       </section>
 
       {/* Weekly Calendar Matrix */}
-      <section className="rounded-sm border border-[#DCE5E1] bg-white p-5">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#DCE5E1] pb-3">
+      <section className="rounded-sm border border-[#C7E0CC] bg-white p-5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#C7E0CC] pb-3">
           <div>
-            <h2 className="text-sm font-semibold text-[#183234]">
+            <h2 className="text-sm font-semibold text-[#163626]">
               7-Day Slot Availability &amp; Block Controls
             </h2>
-            <p className="text-xs text-[#647775]">
+            <p className="text-xs text-[#4C6B5B]">
               Click any open slot to block it, or click a blocked slot to reopen it for patient booking.
             </p>
           </div>
@@ -267,14 +267,14 @@ export function AdminSchedulesClient() {
               type="button"
               disabled={weekOffset === 0}
               onClick={() => setWeekOffset((w) => Math.max(0, w - 1))}
-              className="rounded-sm border border-[#DCE5E1] bg-white px-3 py-1.5 text-xs font-medium disabled:opacity-40"
+              className="rounded-sm border border-[#C7E0CC] bg-white px-3 py-1.5 text-xs font-medium disabled:opacity-40"
             >
               Prev 7 Days
             </button>
             <button
               type="button"
               onClick={() => setWeekOffset((w) => w + 1)}
-              className="rounded-sm border border-[#DCE5E1] bg-white px-3 py-1.5 text-xs font-medium"
+              className="rounded-sm border border-[#C7E0CC] bg-white px-3 py-1.5 text-xs font-medium"
             >
               Next 7 Days
             </button>
@@ -287,17 +287,17 @@ export function AdminSchedulesClient() {
             return (
               <div
                 key={col.date}
-                className="rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] p-2.5"
+                className="rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] p-2.5"
               >
-                <div className="border-b border-[#DCE5E1] pb-2">
-                  <p className="text-xs font-semibold text-[#183234]">{col.label}</p>
-                  <p className="text-[10px] text-[#647775]">
+                <div className="border-b border-[#C7E0CC] pb-2">
+                  <p className="text-xs font-semibold text-[#163626]">{col.label}</p>
+                  <p className="text-[10px] text-[#4C6B5B]">
                     {isWorking ? 'Working Day' : 'Clinic Off'}
                   </p>
                 </div>
 
                 {!isWorking ? (
-                  <p className="py-5 text-center text-[11px] text-[#647775]">Off</p>
+                  <p className="py-5 text-center text-[11px] text-[#4C6B5B]">Off</p>
                 ) : (
                   <div className="mt-2 flex max-h-64 flex-col gap-1 overflow-y-auto">
                     {col.slots.map((slot) => {
@@ -321,10 +321,10 @@ export function AdminSchedulesClient() {
                             isBlocked
                               ? 'border-[#E6C0C0] bg-[#FBECEC] font-medium text-[#842C2C]'
                               : isBooked
-                              ? 'cursor-not-allowed border-[#B4CCC4] bg-[#E8F1EE] font-medium text-[#164B4F]'
+                              ? 'cursor-not-allowed border-[#A7D3B1] bg-[#E1F2E4] font-medium text-[#2E7D5B]'
                               : isPast
-                              ? 'cursor-not-allowed border-[#DCE5E1] bg-white/50 text-[#9EB0AC]'
-                              : 'border-[#DCE5E1] bg-white text-[#183234] hover:border-[#164B4F]'
+                              ? 'cursor-not-allowed border-[#C7E0CC] bg-white/50 text-[#8FB39B]'
+                              : 'border-[#C7E0CC] bg-white text-[#163626] hover:border-[#2E7D5B]'
                           }`}
                         >
                           <span className="block font-mono">{slot.label}</span>

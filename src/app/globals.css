@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --color-primary: #164B4F;
-  --color-primary-hover: #103A3D;
-  --color-bg-light: #F7F8F5;
-  --color-bg-secondary: #E8F1EE;
-  --color-accent: #7FA99B;
-  --color-ink: #183234;
-  --color-muted: #647775;
+  --color-primary: #2E7D5B;
+  --color-primary-hover: #236247;
+  --color-bg-light: #F3FAF4;
+  --color-bg-secondary: #E1F2E4;
+  --color-accent: #74C69D;
+  --color-ink: #163626;
+  --color-muted: #4C6B5B;
   --color-surface: #FFFFFF;
-  --color-border: #DCE5E1;
+  --color-border: #C7E0CC;
 }
 
 @theme inline {

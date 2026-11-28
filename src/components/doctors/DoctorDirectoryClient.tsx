@@ -72,25 +72,25 @@ export function DoctorDirectoryClient({
     <div>
       <section
         aria-label="Filter Doctors"
-        className="rounded-sm border border-[#DCE5E1] bg-white p-5 sm:p-6"
+        className="rounded-sm border border-[#C7E0CC] bg-white p-5 sm:p-6"
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <label
               htmlFor="dir-search"
-              className="mb-1.5 block text-xs font-medium text-[#183234]"
+              className="mb-1.5 block text-xs font-medium text-[#163626]"
             >
               Search by Doctor Name or Focus
             </label>
             <div className="relative">
-              <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#647775]" />
+              <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4C6B5B]" />
               <input
                 id="dir-search"
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="e.g. Dr. Kavinda or Cardiology"
-                className="h-11 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] pl-9 pr-3 text-sm text-[#183234] placeholder:text-[#647775] focus:border-[#164B4F] focus:bg-white focus:outline-none"
+                className="h-11 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] pl-9 pr-3 text-sm text-[#163626] placeholder:text-[#4C6B5B] focus:border-[#2E7D5B] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -98,7 +98,7 @@ export function DoctorDirectoryClient({
           <div className="lg:col-span-2">
             <label
               htmlFor="dir-specialty"
-              className="mb-1.5 block text-xs font-medium text-[#183234]"
+              className="mb-1.5 block text-xs font-medium text-[#163626]"
             >
               Specialty
             </label>
@@ -106,7 +106,7 @@ export function DoctorDirectoryClient({
               id="dir-specialty"
               value={specialty}
               onChange={(e) => setSpecialty(e.target.value)}
-              className="h-11 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3 text-sm text-[#183234] focus:border-[#164B4F] focus:bg-white focus:outline-none"
+              className="h-11 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3 text-sm text-[#163626] focus:border-[#2E7D5B] focus:bg-white focus:outline-none"
             >
               <option value="all">All Specialties</option>
               {SPECIALTIES.map((spec) => (
@@ -120,7 +120,7 @@ export function DoctorDirectoryClient({
           <div className="lg:col-span-2">
             <label
               htmlFor="dir-day"
-              className="mb-1.5 block text-xs font-medium text-[#183234]"
+              className="mb-1.5 block text-xs font-medium text-[#163626]"
             >
               Available Day
             </label>
@@ -128,7 +128,7 @@ export function DoctorDirectoryClient({
               id="dir-day"
               value={availableDay}
               onChange={(e) => setAvailableDay(e.target.value as 'all' | DayOfWeek)}
-              className="h-11 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3 text-sm text-[#183234] focus:border-[#164B4F] focus:bg-white focus:outline-none"
+              className="h-11 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3 text-sm text-[#163626] focus:border-[#2E7D5B] focus:bg-white focus:outline-none"
             >
               <option value="all">Any Day</option>
               {DAYS.map((day) => (
@@ -142,7 +142,7 @@ export function DoctorDirectoryClient({
           <div className="lg:col-span-2">
             <label
               htmlFor="dir-type"
-              className="mb-1.5 block text-xs font-medium text-[#183234]"
+              className="mb-1.5 block text-xs font-medium text-[#163626]"
             >
               Consultation Type
             </label>
@@ -152,7 +152,7 @@ export function DoctorDirectoryClient({
               onChange={(e) =>
                 setConsultationType(e.target.value as 'all' | ConsultationType)
               }
-              className="h-11 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3 text-sm text-[#183234] focus:border-[#164B4F] focus:bg-white focus:outline-none"
+              className="h-11 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3 text-sm text-[#163626] focus:border-[#2E7D5B] focus:bg-white focus:outline-none"
             >
               <option value="all">All Formats</option>
               <option value="In-Person">In-Person</option>
@@ -163,7 +163,7 @@ export function DoctorDirectoryClient({
           <div className="lg:col-span-2">
             <label
               htmlFor="dir-sort"
-              className="mb-1.5 block text-xs font-medium text-[#183234]"
+              className="mb-1.5 block text-xs font-medium text-[#163626]"
             >
               Sort By
             </label>
@@ -171,7 +171,7 @@ export function DoctorDirectoryClient({
               id="dir-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="h-11 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3 text-sm text-[#183234] focus:border-[#164B4F] focus:bg-white focus:outline-none"
+              className="h-11 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3 text-sm text-[#163626] focus:border-[#2E7D5B] focus:bg-white focus:outline-none"
             >
               <option value="name">Name (A–Z)</option>
               <option value="experience">Experience (High–Low)</option>
@@ -180,16 +180,16 @@ export function DoctorDirectoryClient({
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#DCE5E1] pt-3.5 text-xs">
-          <p className="text-[#647775]" aria-live="polite">
-            Showing <span className="font-semibold text-[#183234]">{filteredDoctors.length}</span>{' '}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#C7E0CC] pt-3.5 text-xs">
+          <p className="text-[#4C6B5B]" aria-live="polite">
+            Showing <span className="font-semibold text-[#163626]">{filteredDoctors.length}</span>{' '}
             fictional demo clinician{filteredDoctors.length === 1 ? '' : 's'}
           </p>
           {hasActiveFilters && (
             <button
               type="button"
               onClick={resetFilters}
-              className="font-medium text-[#164B4F] underline-offset-4 hover:underline"
+              className="font-medium text-[#2E7D5B] underline-offset-4 hover:underline"
             >
               Reset All Filters
             </button>
@@ -198,17 +198,17 @@ export function DoctorDirectoryClient({
       </section>
 
       {filteredDoctors.length === 0 ? (
-        <div className="mt-8 rounded-sm border border-[#DCE5E1] bg-white p-10 text-center">
-          <h2 className="text-lg font-semibold text-[#183234]">
+        <div className="mt-8 rounded-sm border border-[#C7E0CC] bg-white p-10 text-center">
+          <h2 className="text-lg font-semibold text-[#163626]">
             No clinicians match those filters
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-[#647775]">
+          <p className="mx-auto mt-2 max-w-md text-sm text-[#4C6B5B]">
             Try clearing your specialty, day-of-week, or consultation format filters to view all active doctors in the demo directory.
           </p>
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-5 inline-flex h-10 items-center justify-center rounded-sm bg-[#164B4F] px-5 text-sm font-medium text-white transition-colors hover:bg-[#103A3D]"
+            className="mt-5 inline-flex h-10 items-center justify-center rounded-sm bg-[#2E7D5B] px-5 text-sm font-medium text-white transition-colors hover:bg-[#236247]"
           >
             Reset Filters
           </button>

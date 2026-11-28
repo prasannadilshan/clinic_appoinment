@@ -39,27 +39,27 @@ export function LoginClient({ authStatus, sessionUser }: LoginClientProps) {
   return (
     <div className="space-y-6">
       {sessionUser ? (
-        <div className="rounded-sm border border-[#164B4F] bg-[#E8F1EE] p-5">
-          <p className="text-xs font-semibold tracking-wider text-[#164B4F] uppercase">
+        <div className="rounded-sm border border-[#2E7D5B] bg-[#E1F2E4] p-5">
+          <p className="text-xs font-semibold tracking-wider text-[#2E7D5B] uppercase">
             Authenticated Session Active
           </p>
-          <p className="mt-1.5 text-sm font-semibold text-[#183234]">
+          <p className="mt-1.5 text-sm font-semibold text-[#163626]">
             Signed in as {sessionUser.name ?? 'Patient Account'}
           </p>
           {sessionUser.email && (
-            <p className="text-xs text-[#647775]">{sessionUser.email}</p>
+            <p className="text-xs text-[#4C6B5B]">{sessionUser.email}</p>
           )}
           <div className="mt-4 flex flex-wrap gap-2.5">
             <Link
               href="/patient/dashboard"
-              className="inline-flex h-10 items-center justify-center rounded-sm bg-[#164B4F] px-4 text-xs font-medium text-white hover:bg-[#103A3D]"
+              className="inline-flex h-10 items-center justify-center rounded-sm bg-[#2E7D5B] px-4 text-xs font-medium text-white hover:bg-[#236247]"
             >
               Go to Patient Dashboard
             </Link>
             <form action={signOutAction}>
               <button
                 type="submit"
-                className="inline-flex h-10 items-center justify-center rounded-sm border border-[#B8CCC5] bg-white px-4 text-xs font-medium text-[#183234] hover:border-[#164B4F]"
+                className="inline-flex h-10 items-center justify-center rounded-sm border border-[#A7D3B1] bg-white px-4 text-xs font-medium text-[#163626] hover:border-[#2E7D5B]"
               >
                 Sign Out
               </button>
@@ -69,11 +69,11 @@ export function LoginClient({ authStatus, sessionUser }: LoginClientProps) {
       ) : (
         <div className="space-y-3">
           <div>
-            <h2 className="text-sm font-semibold text-[#183234]">
+            <h2 className="text-sm font-semibold text-[#163626]">
               OAuth Patient Sign-In (Auth.js Server Handlers)
             </h2>
-            <p className="mt-1 text-xs text-[#647775]">
-              Server-side OAuth activates automatically when provider credentials are set in <code className="rounded-xs bg-[#F7F8F5] px-1 py-0.5 font-mono text-[11px]">.env.local</code>.
+            <p className="mt-1 text-xs text-[#4C6B5B]">
+              Server-side OAuth activates automatically when provider credentials are set in <code className="rounded-xs bg-[#F3FAF4] px-1 py-0.5 font-mono text-[11px]">.env.local</code>.
             </p>
           </div>
 
@@ -92,8 +92,8 @@ export function LoginClient({ authStatus, sessionUser }: LoginClientProps) {
             onClick={() => handleOAuth('google')}
             className={`flex h-11 w-full items-center justify-between rounded-sm border px-4 text-sm font-medium transition-colors ${
               googleReady
-                ? 'border-[#183234] bg-white text-[#183234] hover:bg-[#F7F8F5]'
-                : 'cursor-not-allowed border-[#DCE5E1] bg-[#F7F8F5] text-[#647775]'
+                ? 'border-[#163626] bg-white text-[#163626] hover:bg-[#F3FAF4]'
+                : 'cursor-not-allowed border-[#C7E0CC] bg-[#F3FAF4] text-[#4C6B5B]'
             }`}
           >
             <span>Continue with Google</span>
@@ -108,8 +108,8 @@ export function LoginClient({ authStatus, sessionUser }: LoginClientProps) {
             onClick={() => handleOAuth('microsoft-entra-id')}
             className={`flex h-11 w-full items-center justify-between rounded-sm border px-4 text-sm font-medium transition-colors ${
               microsoftReady
-                ? 'border-[#183234] bg-white text-[#183234] hover:bg-[#F7F8F5]'
-                : 'cursor-not-allowed border-[#DCE5E1] bg-[#F7F8F5] text-[#647775]'
+                ? 'border-[#163626] bg-white text-[#163626] hover:bg-[#F3FAF4]'
+                : 'cursor-not-allowed border-[#C7E0CC] bg-[#F3FAF4] text-[#4C6B5B]'
             }`}
           >
             <span>Continue with Microsoft</span>
@@ -119,7 +119,7 @@ export function LoginClient({ authStatus, sessionUser }: LoginClientProps) {
           </button>
 
           {(!googleReady || !microsoftReady) && (
-            <p className="text-[11px] leading-relaxed text-[#647775]">
+            <p className="text-[11px] leading-relaxed text-[#4C6B5B]">
               Social login buttons remain visibly disabled here because <code className="font-mono">AUTH_GOOGLE_ID</code> / <code className="font-mono">AUTH_MICROSOFT_ENTRA_ID_ID</code> and <code className="font-mono">AUTH_SECRET</code> are unset in this demo environment. See <code className="font-mono">.env.example</code>.
             </p>
           )}
@@ -127,35 +127,35 @@ export function LoginClient({ authStatus, sessionUser }: LoginClientProps) {
       )}
 
       {/* Clearly Separated Demo Preview Access */}
-      <div className="border-t border-[#DCE5E1] pt-6">
-        <span className="inline-block rounded-sm bg-[#E8F1EE] px-2 py-0.5 text-[11px] font-semibold tracking-wider text-[#164B4F] uppercase">
+      <div className="border-t border-[#C7E0CC] pt-6">
+        <span className="inline-block rounded-sm bg-[#E1F2E4] px-2 py-0.5 text-[11px] font-semibold tracking-wider text-[#2E7D5B] uppercase">
           Standalone Demo Mode — No Real Login
         </span>
-        <h2 className="mt-2 text-base font-semibold text-[#183234]">
+        <h2 className="mt-2 text-base font-semibold text-[#163626]">
           Explore Demonstration Portals (Fictional Sample Data)
         </h2>
-        <p className="mt-1 text-xs leading-relaxed text-[#647775]">
+        <p className="mt-1 text-xs leading-relaxed text-[#4C6B5B]">
           Preview each portal using non-sensitive fictional sample records. Demo previews do not represent authenticated clinical access or grant real roles.
         </p>
 
         <div className="mt-4 space-y-2.5">
           <Link
             href="/patient/dashboard"
-            className="flex h-11 w-full items-center justify-between rounded-sm bg-[#164B4F] px-4 text-sm font-medium text-white transition-colors hover:bg-[#103A3D]"
+            className="flex h-11 w-full items-center justify-between rounded-sm bg-[#2E7D5B] px-4 text-sm font-medium text-white transition-colors hover:bg-[#236247]"
           >
             <span>Enter Demo Patient Portal Preview</span>
             <span aria-hidden="true">&rarr;</span>
           </Link>
           <Link
             href="/doctor/dashboard"
-            className="flex h-11 w-full items-center justify-between rounded-sm border border-[#DCE5E1] bg-white px-4 text-sm font-medium text-[#183234] transition-colors hover:border-[#164B4F]"
+            className="flex h-11 w-full items-center justify-between rounded-sm border border-[#C7E0CC] bg-white px-4 text-sm font-medium text-[#163626] transition-colors hover:border-[#2E7D5B]"
           >
             <span>Enter Demo Doctor Schedule View</span>
             <span aria-hidden="true">&rarr;</span>
           </Link>
           <Link
             href="/admin"
-            className="flex h-11 w-full items-center justify-between rounded-sm border border-[#DCE5E1] bg-white px-4 text-sm font-medium text-[#183234] transition-colors hover:border-[#164B4F]"
+            className="flex h-11 w-full items-center justify-between rounded-sm border border-[#C7E0CC] bg-white px-4 text-sm font-medium text-[#163626] transition-colors hover:border-[#2E7D5B]"
           >
             <span>Enter Demo Clinic Admin System</span>
             <span aria-hidden="true">&rarr;</span>
@@ -164,8 +164,8 @@ export function LoginClient({ authStatus, sessionUser }: LoginClientProps) {
       </div>
 
       {/* Privacy & Security Explanation */}
-      <div className="rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] p-4 text-xs leading-relaxed text-[#647775]">
-        <p className="font-semibold text-[#183234]">
+      <div className="rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] p-4 text-xs leading-relaxed text-[#4C6B5B]">
+        <p className="font-semibold text-[#163626]">
           Security &amp; Authorization Architecture Note
         </p>
         <p className="mt-1">

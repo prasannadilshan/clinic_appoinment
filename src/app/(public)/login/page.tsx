@@ -20,24 +20,24 @@ export default async function LoginPage() {
   const session = await getSafeOAuthSession();
 
   return (
-    <section className="bg-[#F7F8F5] py-10 sm:py-16">
+    <section className="bg-[#F3FAF4] py-10 sm:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 overflow-hidden rounded-sm border border-[#DCE5E1] bg-white lg:grid-cols-12">
+        <div className="grid grid-cols-1 overflow-hidden rounded-sm border border-[#C7E0CC] bg-white lg:grid-cols-12">
           {/* Left Visual & Privacy Context */}
-          <div className="flex flex-col justify-between bg-[#164B4F] p-8 text-white lg:col-span-5 lg:p-10">
+          <div className="flex flex-col justify-between bg-[#2E7D5B] p-8 text-white lg:col-span-5 lg:p-10">
             <div>
-              <p className="text-xs font-semibold tracking-[0.16em] text-[#7FA99B] uppercase">
+              <p className="text-xs font-semibold tracking-[0.16em] text-[#74C69D] uppercase">
                 LUMERA MEDICAL &middot; Portal Access
               </p>
               <h1 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
                 Manage Outpatient Appointments With Clarity
               </h1>
-              <p className="mt-3 text-sm leading-relaxed text-[#DCE5E1]">
+              <p className="mt-3 text-sm leading-relaxed text-[#C7E0CC]">
                 View upcoming bookings in Asia/Colombo time, reschedule open slots, or review sample email and SMS notification templates.
               </p>
             </div>
 
-            <div className="relative my-8 aspect-[16/10] w-full overflow-hidden rounded-sm border border-[#2A6266]">
+            <div className="relative my-8 aspect-[16/10] w-full overflow-hidden rounded-sm border border-[#3B8E69]">
               <Image
                 src="/images/clinic/hero-clinic.jpg"
                 alt="LUMERA MEDICAL serene clinic lobby"
@@ -47,7 +47,7 @@ export default async function LoginPage() {
               />
             </div>
 
-            <div className="border-t border-[#2A6266] pt-4 text-xs leading-relaxed text-[#C2D1CD]">
+            <div className="border-t border-[#3B8E69] pt-4 text-xs leading-relaxed text-[#D1EAD7]">
               <p className="font-semibold text-white">Privacy Commitment</p>
               <p className="mt-1">
                 This portfolio demo does not store real patient clinical records, diagnostic files, or OAuth secrets in the browser.

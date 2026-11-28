@@ -45,7 +45,7 @@ export default function RootLayout({
       lang="en"
       className={`${dmSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F7F8F5] text-[#183234]">
+      <body className="min-h-full flex flex-col bg-[#F3FAF4] text-[#163626]">
         <DemoClinicProvider>{children}</DemoClinicProvider>
       </body>
     </html>

@@ -27,7 +27,7 @@ interface AnimatedClinicImageProps {
 
 export function AnimatedClinicImage({
   className = '',
-  caption = 'LUMERA MEDICAL Ward Place Clinic Tour — compact animated preview (272 KB WebP).',
+  caption = 'LUMERA MEDICAL Ward Place Clinic Tour — compact WebP preview.',
   priority = false,
 }: AnimatedClinicImageProps) {
   const prefersReducedMotion = useSyncExternalStore(
@@ -41,14 +41,14 @@ export function AnimatedClinicImage({
 
   return (
     <div className={className}>
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm border border-[#DCE5E1] bg-[#E8F1EE]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm border border-[#C7E0CC] bg-[#E1F2E4]">
         {showStatic ? (
           <Image
             src="/images/clinic/hero-clinic.jpg"
             alt="Sunlit architectural reception and waiting sanctuary at LUMERA MEDICAL"
             fill
             priority={priority}
-            sizes="(max-width: 1024px) 100vw, 460px"
+            sizes="(max-width: 1024px) 100vw, 420px"
             className="object-cover"
           />
         ) : (
@@ -58,20 +58,20 @@ export function AnimatedClinicImage({
             fill
             unoptimized
             priority={priority}
-            sizes="(max-width: 1024px) 100vw, 460px"
+            sizes="(max-width: 1024px) 100vw, 420px"
             className="object-cover"
           />
         )}
       </div>
 
-      <div className="mt-2.5 flex items-center justify-between gap-3 text-xs text-[#647775]">
+      <div className="mt-2.5 flex items-center justify-between gap-3 text-xs text-[#4C6B5B]">
         <p className="leading-snug">{caption}</p>
         {!prefersReducedMotion && (
           <button
             type="button"
             onClick={() => setPausedByUser((p) => !p)}
             aria-pressed={pausedByUser}
-            className="shrink-0 rounded-sm border border-[#DCE5E1] bg-white px-2.5 py-1 text-[11px] font-medium text-[#183234] transition-colors hover:border-[#164B4F] hover:text-[#164B4F]"
+            className="shrink-0 rounded-sm border border-[#C7E0CC] bg-white px-2.5 py-1 text-[11px] font-medium text-[#163626] transition-colors hover:border-[#2E7D5B] hover:text-[#2E7D5B]"
           >
             {pausedByUser ? 'Play Preview' : 'Pause Motion'}
           </button>

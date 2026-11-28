@@ -400,7 +400,7 @@ function AppointmentBookingFlowInner() {
   return (
     <div className="mx-auto max-w-5xl">
       {/* Progress Bar */}
-      <nav aria-label="Booking Steps" className="mb-8 rounded-sm border border-[#DCE5E1] bg-white p-4 sm:p-5">
+      <nav aria-label="Booking Steps" className="mb-8 rounded-sm border border-[#C7E0CC] bg-white p-4 sm:p-5">
         <ol className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-6">
           {STEPS.map((s) => {
             const isCurrent = step === s.num;
@@ -416,19 +416,19 @@ function AppointmentBookingFlowInner() {
                   aria-current={isCurrent ? 'step' : undefined}
                   className={`flex w-full items-center gap-2 rounded-sm border px-2.5 py-2 text-left text-xs transition-colors ${
                     isCurrent
-                      ? 'border-[#164B4F] bg-[#164B4F] font-semibold text-white'
+                      ? 'border-[#2E7D5B] bg-[#2E7D5B] font-semibold text-white'
                       : isComplete
-                      ? 'border-[#B8CCC5] bg-[#E8F1EE] font-medium text-[#164B4F] hover:border-[#164B4F]'
-                      : 'border-[#DCE5E1] bg-[#F7F8F5] text-[#647775]'
+                      ? 'border-[#A7D3B1] bg-[#E1F2E4] font-medium text-[#2E7D5B] hover:border-[#2E7D5B]'
+                      : 'border-[#C7E0CC] bg-[#F3FAF4] text-[#4C6B5B]'
                   }`}
                 >
                   <span
                     className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${
                       isCurrent
-                        ? 'bg-white text-[#164B4F]'
+                        ? 'bg-white text-[#2E7D5B]'
                         : isComplete
-                        ? 'bg-[#164B4F] text-white'
-                        : 'bg-[#DCE5E1] text-[#183234]'
+                        ? 'bg-[#2E7D5B] text-white'
+                        : 'bg-[#C7E0CC] text-[#163626]'
                     }`}
                   >
                     {isComplete ? <CheckIcon className="h-3 w-3" /> : s.num}
@@ -452,15 +452,15 @@ function AppointmentBookingFlowInner() {
 
       {/* STEP 1 — SELECT SPECIALTY */}
       {step === 1 && (
-        <section className="rounded-sm border border-[#DCE5E1] bg-white p-6 sm:p-8">
-          <div className="mb-6 border-b border-[#DCE5E1] pb-4">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#164B4F] uppercase">
+        <section className="rounded-sm border border-[#C7E0CC] bg-white p-6 sm:p-8">
+          <div className="mb-6 border-b border-[#C7E0CC] pb-4">
+            <p className="text-xs font-semibold tracking-[0.14em] text-[#2E7D5B] uppercase">
               Step 1 of 6
             </p>
-            <h2 className="mt-1 text-2xl font-semibold text-[#183234]">
+            <h2 className="mt-1 text-2xl font-semibold text-[#163626]">
               Select a Medical Specialty
             </h2>
-            <p className="mt-1 text-sm text-[#647775]">
+            <p className="mt-1 text-sm text-[#4C6B5B]">
               Choose the outpatient department for your appointment at LUMERA MEDICAL.
             </p>
           </div>
@@ -479,24 +479,24 @@ function AppointmentBookingFlowInner() {
                   onClick={() => handleSelectSpecialty(spec.slug)}
                   className={`flex flex-col justify-between rounded-sm border p-5 text-left transition-colors ${
                     isSelected
-                      ? 'border-[#164B4F] bg-[#E8F1EE]'
-                      : 'border-[#DCE5E1] bg-[#F7F8F5] hover:border-[#164B4F] hover:bg-white'
+                      ? 'border-[#2E7D5B] bg-[#E1F2E4]'
+                      : 'border-[#C7E0CC] bg-[#F3FAF4] hover:border-[#2E7D5B] hover:bg-white'
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-base font-semibold text-[#183234]">
+                      <h3 className="text-base font-semibold text-[#163626]">
                         {spec.name}
                       </h3>
-                      <span className="rounded-sm border border-[#DCE5E1] bg-white px-2 py-0.5 text-[11px] font-medium text-[#164B4F]">
+                      <span className="rounded-sm border border-[#C7E0CC] bg-white px-2 py-0.5 text-[11px] font-medium text-[#2E7D5B]">
                         {count} clinician{count === 1 ? '' : 's'}
                       </span>
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-[#647775]">
+                    <p className="mt-2 text-xs leading-relaxed text-[#4C6B5B]">
                       {spec.shortDescription}
                     </p>
                   </div>
-                  <p className="mt-4 text-xs font-medium text-[#164B4F]">
+                  <p className="mt-4 text-xs font-medium text-[#2E7D5B]">
                     Typical duration: {spec.typicalVisitDurationMinutes} mins &rarr;
                   </p>
                 </button>
@@ -508,34 +508,34 @@ function AppointmentBookingFlowInner() {
 
       {/* STEP 2 — SELECT DOCTOR */}
       {step === 2 && (
-        <section className="rounded-sm border border-[#DCE5E1] bg-white p-6 sm:p-8">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#DCE5E1] pb-4">
+        <section className="rounded-sm border border-[#C7E0CC] bg-white p-6 sm:p-8">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#C7E0CC] pb-4">
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#164B4F] uppercase">
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#2E7D5B] uppercase">
                 Step 2 of 6 &middot; {selectedSpecialty?.name ?? 'All Specialties'}
               </p>
-              <h2 className="mt-1 text-2xl font-semibold text-[#183234]">
+              <h2 className="mt-1 text-2xl font-semibold text-[#163626]">
                 Select Your Clinician
               </h2>
             </div>
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="text-xs font-medium text-[#164B4F] underline-offset-4 hover:underline"
+              className="text-xs font-medium text-[#2E7D5B] underline-offset-4 hover:underline"
             >
               &larr; Change Specialty
             </button>
           </div>
 
           {doctorsForSpecialty.length === 0 ? (
-            <div className="rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] p-8 text-center">
-              <p className="text-sm font-medium text-[#183234]">
+            <div className="rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] p-8 text-center">
+              <p className="text-sm font-medium text-[#163626]">
                 No active clinicians are currently scheduled for this specialty in the demo store.
               </p>
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="mt-4 inline-flex h-10 items-center justify-center rounded-sm bg-[#164B4F] px-5 text-sm font-medium text-white"
+                className="mt-4 inline-flex h-10 items-center justify-center rounded-sm bg-[#2E7D5B] px-5 text-sm font-medium text-white"
               >
                 Choose Another Specialty
               </button>
@@ -555,12 +555,12 @@ function AppointmentBookingFlowInner() {
                     key={doc.id}
                     className={`flex flex-col justify-between rounded-sm border p-5 ${
                       isSelected
-                        ? 'border-[#164B4F] bg-[#E8F1EE]'
-                        : 'border-[#DCE5E1] bg-[#F7F8F5]'
+                        ? 'border-[#2E7D5B] bg-[#E1F2E4]'
+                        : 'border-[#C7E0CC] bg-[#F3FAF4]'
                     }`}
                   >
                     <div className="flex gap-4">
-                      <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-sm border border-[#DCE5E1] bg-white">
+                      <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-sm border border-[#C7E0CC] bg-white">
                         <Image
                           src={doc.portraitUrl}
                           alt={doc.portraitAlt}
@@ -570,35 +570,35 @@ function AppointmentBookingFlowInner() {
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-xs font-semibold text-[#164B4F] uppercase">
+                        <p className="text-xs font-semibold text-[#2E7D5B] uppercase">
                           {doc.specialtyName}
                         </p>
-                        <h3 className="text-base font-semibold text-[#183234]">
+                        <h3 className="text-base font-semibold text-[#163626]">
                           {doc.name}
                         </h3>
-                        <p className="mt-0.5 text-xs text-[#647775]">
+                        <p className="mt-0.5 text-xs text-[#4C6B5B]">
                           {doc.qualifications}
                         </p>
-                        <p className="mt-2 font-mono text-xs font-semibold text-[#183234]">
+                        <p className="mt-2 font-mono text-xs font-semibold text-[#163626]">
                           {formatLkr(doc.consultationFeeLkr)} &middot;{' '}
                           {doc.schedule.slotDurationMinutes} min
                         </p>
                       </div>
                     </div>
 
-                    <div className="mt-4 space-y-1 border-t border-[#DCE5E1] pt-3 text-xs text-[#647775]">
+                    <div className="mt-4 space-y-1 border-t border-[#C7E0CC] pt-3 text-xs text-[#4C6B5B]">
                       <p>
-                        <span className="font-medium text-[#183234]">Working Days:</span>{' '}
+                        <span className="font-medium text-[#163626]">Working Days:</span>{' '}
                         {doc.schedule.workingDays.join(', ')}
                       </p>
                       <p>
-                        <span className="font-medium text-[#183234]">Formats:</span>{' '}
+                        <span className="font-medium text-[#163626]">Formats:</span>{' '}
                         {doc.consultationTypes.join(' · ')}
                       </p>
                       {nextSlot && (
                         <p>
-                          <span className="font-medium text-[#183234]">Earliest Opening:</span>{' '}
-                          <span className="font-medium text-[#164B4F]">{nextSlot.label}</span>
+                          <span className="font-medium text-[#163626]">Earliest Opening:</span>{' '}
+                          <span className="font-medium text-[#2E7D5B]">{nextSlot.label}</span>
                         </p>
                       )}
                     </div>
@@ -607,13 +607,13 @@ function AppointmentBookingFlowInner() {
                       <button
                         type="button"
                         onClick={() => handleSelectDoctor(doc.id)}
-                        className="inline-flex h-10 flex-1 items-center justify-center rounded-sm bg-[#164B4F] px-4 text-xs font-medium text-white transition-colors hover:bg-[#103A3D]"
+                        className="inline-flex h-10 flex-1 items-center justify-center rounded-sm bg-[#2E7D5B] px-4 text-xs font-medium text-white transition-colors hover:bg-[#236247]"
                       >
                         Select &amp; View Calendar
                       </button>
                       <Link
                         href={`/doctors/${doc.slug}`}
-                        className="inline-flex h-10 items-center justify-center rounded-sm border border-[#DCE5E1] bg-white px-3 text-xs font-medium text-[#183234] hover:border-[#164B4F]"
+                        className="inline-flex h-10 items-center justify-center rounded-sm border border-[#C7E0CC] bg-white px-3 text-xs font-medium text-[#163626] hover:border-[#2E7D5B]"
                       >
                         Profile
                       </Link>
@@ -628,20 +628,20 @@ function AppointmentBookingFlowInner() {
 
       {/* STEP 3 — SELECT DATE AND TIME */}
       {step === 3 && (
-        <section className="rounded-sm border border-[#DCE5E1] bg-white p-6 sm:p-8">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#DCE5E1] pb-4">
+        <section className="rounded-sm border border-[#C7E0CC] bg-white p-6 sm:p-8">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#C7E0CC] pb-4">
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#164B4F] uppercase">
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#2E7D5B] uppercase">
                 Step 3 of 6 &middot; {rescheduleTargetId ? 'Rescheduling Slot' : 'Appointment Schedule'}
               </p>
-              <h2 className="mt-1 text-2xl font-semibold text-[#183234]">
+              <h2 className="mt-1 text-2xl font-semibold text-[#163626]">
                 Select Date &amp; Time
               </h2>
               {selectedDoctor && (
-                <p className="mt-1 text-sm text-[#647775]">
+                <p className="mt-1 text-sm text-[#4C6B5B]">
                   {selectedDoctor.name} ({selectedDoctor.specialtyName}) &middot;{' '}
                   {formatLkr(selectedDoctor.consultationFeeLkr)} &middot; Clinic timezone:{' '}
-                  <span className="font-medium text-[#183234]">Asia/Colombo (UTC+05:30)</span>
+                  <span className="font-medium text-[#163626]">Asia/Colombo (UTC+05:30)</span>
                 </p>
               )}
             </div>
@@ -649,7 +649,7 @@ function AppointmentBookingFlowInner() {
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="text-xs font-medium text-[#164B4F] underline-offset-4 hover:underline"
+                className="text-xs font-medium text-[#2E7D5B] underline-offset-4 hover:underline"
               >
                 &larr; Change Doctor
               </button>
@@ -657,16 +657,16 @@ function AppointmentBookingFlowInner() {
           </div>
 
           {!selectedDoctor || !selectedDoctor.isActive ? (
-            <div className="rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] p-6 text-sm text-[#647775]">
+            <div className="rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] p-6 text-sm text-[#4C6B5B]">
               The selected clinician is currently unavailable. Please return to Step 2 to pick another doctor.
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               {/* Calendar */}
               <div className="lg:col-span-6">
-                <div className="rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] p-4 sm:p-5">
+                <div className="rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] p-4 sm:p-5">
                   <div className="mb-4 flex items-center justify-between">
-                    <h3 className="text-sm font-semibold text-[#183234]">
+                    <h3 className="text-sm font-semibold text-[#163626]">
                       {monthTitle}
                     </h3>
                     <div className="flex items-center gap-1.5">
@@ -675,7 +675,7 @@ function AppointmentBookingFlowInner() {
                         disabled={isViewingCurrentMonth}
                         onClick={goPrevMonth}
                         aria-label="Previous month"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-[#DCE5E1] bg-white text-[#183234] disabled:cursor-not-allowed disabled:opacity-40 hover:border-[#164B4F]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-[#C7E0CC] bg-white text-[#163626] disabled:cursor-not-allowed disabled:opacity-40 hover:border-[#2E7D5B]"
                       >
                         <ChevronLeftIcon className="h-4 w-4" />
                       </button>
@@ -683,7 +683,7 @@ function AppointmentBookingFlowInner() {
                         type="button"
                         onClick={goNextMonth}
                         aria-label="Next month"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-[#DCE5E1] bg-white text-[#183234] hover:border-[#164B4F]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-[#C7E0CC] bg-white text-[#163626] hover:border-[#2E7D5B]"
                       >
                         <ChevronRightIcon className="h-4 w-4" />
                       </button>
@@ -698,7 +698,7 @@ function AppointmentBookingFlowInner() {
                     {WEEKDAY_HEADERS.map((wd) => (
                       <div
                         key={wd}
-                        className="py-1.5 text-[11px] font-semibold text-[#647775]"
+                        className="py-1.5 text-[11px] font-semibold text-[#4C6B5B]"
                       >
                         {wd}
                       </div>
@@ -734,17 +734,17 @@ function AppointmentBookingFlowInner() {
                           }`}
                           className={`relative flex h-11 flex-col items-center justify-center rounded-sm border text-xs transition-colors ${
                             isSelected
-                              ? 'border-[#164B4F] bg-[#164B4F] font-semibold text-white'
+                              ? 'border-[#2E7D5B] bg-[#2E7D5B] font-semibold text-white'
                               : isDisabled
-                              ? 'cursor-not-allowed border-transparent bg-transparent text-[#9EB0AC]'
-                              : 'border-[#DCE5E1] bg-white font-medium text-[#183234] hover:border-[#164B4F]'
+                              ? 'cursor-not-allowed border-transparent bg-transparent text-[#8FB39B]'
+                              : 'border-[#C7E0CC] bg-white font-medium text-[#163626] hover:border-[#2E7D5B]'
                           }`}
                         >
                           <span>{dayNum}</span>
                           {isToday && (
                             <span
                               className={`text-[9px] leading-none ${
-                                isSelected ? 'text-[#E8F1EE]' : 'text-[#164B4F]'
+                                isSelected ? 'text-[#E1F2E4]' : 'text-[#2E7D5B]'
                               }`}
                             >
                               Today
@@ -755,8 +755,8 @@ function AppointmentBookingFlowInner() {
                     })}
                   </div>
 
-                  <p className="mt-4 text-xs text-[#647775]">
-                    Scheduled clinic days: <span className="font-medium text-[#183234]">{selectedDoctor.schedule.workingDays.join(', ')}</span>. Past dates and non-clinic days are disabled.
+                  <p className="mt-4 text-xs text-[#4C6B5B]">
+                    Scheduled clinic days: <span className="font-medium text-[#163626]">{selectedDoctor.schedule.workingDays.join(', ')}</span>. Past dates and non-clinic days are disabled.
                   </p>
                 </div>
               </div>
@@ -765,34 +765,34 @@ function AppointmentBookingFlowInner() {
               <div className="flex flex-col justify-between lg:col-span-6">
                 <div>
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-sm font-semibold text-[#183234]">
+                    <h3 className="text-sm font-semibold text-[#163626]">
                       Slots for {formatColomboDate(selectedDate)}
                     </h3>
-                    <span className="text-xs text-[#647775]">
+                    <span className="text-xs text-[#4C6B5B]">
                       {selectedDoctor.schedule.slotDurationMinutes} min / visit
                     </span>
                   </div>
 
                   {/* Legend without color-only dependence */}
-                  <div className="mb-4 flex flex-wrap gap-3 text-[11px] text-[#647775]">
+                  <div className="mb-4 flex flex-wrap gap-3 text-[11px] text-[#4C6B5B]">
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="h-2.5 w-2.5 border border-[#7FA99B] bg-white" aria-hidden="true" />
+                      <span className="h-2.5 w-2.5 border border-[#74C69D] bg-white" aria-hidden="true" />
                       Open
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="h-2.5 w-2.5 bg-[#164B4F]" aria-hidden="true" />
+                      <span className="h-2.5 w-2.5 bg-[#2E7D5B]" aria-hidden="true" />
                       Selected
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="h-2.5 w-2.5 border border-[#DCE5E1] bg-[#E8F1EE]" aria-hidden="true" />
+                      <span className="h-2.5 w-2.5 border border-[#C7E0CC] bg-[#E1F2E4]" aria-hidden="true" />
                       Booked / Hold / Cutoff
                     </span>
                   </div>
 
                   {slotsForSelectedDate.length === 0 ? (
-                    <div className="rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] p-6 text-sm text-[#647775]">
+                    <div className="rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] p-6 text-sm text-[#4C6B5B]">
                       No consultation hours are configured on{' '}
-                      <span className="font-medium text-[#183234]">
+                      <span className="font-medium text-[#163626]">
                         {formatColomboDate(selectedDate)}
                       </span>
                       . Please select a highlighted working day on the calendar.
@@ -817,10 +817,10 @@ function AppointmentBookingFlowInner() {
                             title={slot.reason}
                             className={`flex min-h-[46px] flex-col items-start justify-center rounded-sm border px-3 py-2 text-left transition-colors ${
                               isSelected
-                                ? 'border-[#164B4F] bg-[#164B4F] text-white'
+                                ? 'border-[#2E7D5B] bg-[#2E7D5B] text-white'
                                 : isSelectable
-                                ? 'border-[#B8CCC5] bg-white text-[#183234] hover:border-[#164B4F]'
-                                : 'cursor-not-allowed border-[#DCE5E1] bg-[#E8F1EE] text-[#647775]'
+                                ? 'border-[#A7D3B1] bg-white text-[#163626] hover:border-[#2E7D5B]'
+                                : 'cursor-not-allowed border-[#C7E0CC] bg-[#E1F2E4] text-[#4C6B5B]'
                             }`}
                           >
                             <span
@@ -832,7 +832,7 @@ function AppointmentBookingFlowInner() {
                             </span>
                             <span
                               className={`text-[10px] ${
-                                isSelected ? 'text-[#E8F1EE]' : 'text-[#647775]'
+                                isSelected ? 'text-[#E1F2E4]' : 'text-[#4C6B5B]'
                               }`}
                             >
                               {isSelected
@@ -852,19 +852,19 @@ function AppointmentBookingFlowInner() {
                   )}
                 </div>
 
-                <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#DCE5E1] pt-5">
+                <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#C7E0CC] pt-5">
                   {!rescheduleTargetId ? (
                     <button
                       type="button"
                       onClick={() => setStep(2)}
-                      className="inline-flex h-11 items-center justify-center rounded-sm border border-[#DCE5E1] bg-white px-4 text-sm font-medium text-[#183234] hover:border-[#164B4F]"
+                      className="inline-flex h-11 items-center justify-center rounded-sm border border-[#C7E0CC] bg-white px-4 text-sm font-medium text-[#163626] hover:border-[#2E7D5B]"
                     >
                       Back
                     </button>
                   ) : (
                     <Link
                       href="/patient/dashboard"
-                      className="inline-flex h-11 items-center justify-center rounded-sm border border-[#DCE5E1] bg-white px-4 text-sm font-medium text-[#183234]"
+                      className="inline-flex h-11 items-center justify-center rounded-sm border border-[#C7E0CC] bg-white px-4 text-sm font-medium text-[#163626]"
                     >
                       Cancel Reschedule
                     </Link>
@@ -872,7 +872,7 @@ function AppointmentBookingFlowInner() {
                   <button
                     type="button"
                     onClick={handleContinueFromDateStep}
-                    className="inline-flex h-11 items-center justify-center rounded-sm bg-[#164B4F] px-6 text-sm font-medium text-white transition-colors hover:bg-[#103A3D]"
+                    className="inline-flex h-11 items-center justify-center rounded-sm bg-[#2E7D5B] px-6 text-sm font-medium text-white transition-colors hover:bg-[#236247]"
                   >
                     Continue to Details &rarr;
                   </button>
@@ -885,20 +885,20 @@ function AppointmentBookingFlowInner() {
 
       {/* STEP 4 — PATIENT DETAILS */}
       {step === 4 && (
-        <section className="rounded-sm border border-[#DCE5E1] bg-white p-6 sm:p-8">
-          <div className="mb-6 border-b border-[#DCE5E1] pb-4">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#164B4F] uppercase">
+        <section className="rounded-sm border border-[#C7E0CC] bg-white p-6 sm:p-8">
+          <div className="mb-6 border-b border-[#C7E0CC] pb-4">
+            <p className="text-xs font-semibold tracking-[0.14em] text-[#2E7D5B] uppercase">
               Step 4 of 6
             </p>
-            <h2 className="mt-1 text-2xl font-semibold text-[#183234]">
+            <h2 className="mt-1 text-2xl font-semibold text-[#163626]">
               Patient Contact Details
             </h2>
-            <p className="mt-1 text-sm text-[#647775]">
+            <p className="mt-1 text-sm text-[#4C6B5B]">
               Enter demonstration contact details for booking confirmation preview.
             </p>
           </div>
 
-          <div className="mb-6 rounded-sm border border-[#DCE5E1] bg-[#E8F1EE] p-4 text-xs leading-relaxed text-[#183234]">
+          <div className="mb-6 rounded-sm border border-[#C7E0CC] bg-[#E1F2E4] p-4 text-xs leading-relaxed text-[#163626]">
             <span className="font-semibold">Privacy Notice (Demo Mode):</span> Do not enter real sensitive medical diagnoses, detailed clinical histories, national ID/passport numbers, or medical documents. Browser storage holds fictional preview details only.
           </div>
 
@@ -907,7 +907,7 @@ function AppointmentBookingFlowInner() {
               <div>
                 <label
                   htmlFor="bk-name"
-                  className="mb-1.5 block text-xs font-semibold text-[#183234]"
+                  className="mb-1.5 block text-xs font-semibold text-[#163626]"
                 >
                   Full Name *
                 </label>
@@ -918,14 +918,14 @@ function AppointmentBookingFlowInner() {
                   value={patientName}
                   onChange={(e) => setPatientName(e.target.value)}
                   placeholder="e.g. Nimali Perera (Demo)"
-                  className="h-11 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3.5 text-sm text-[#183234] focus:border-[#164B4F] focus:bg-white focus:outline-none"
+                  className="h-11 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3.5 text-sm text-[#163626] focus:border-[#2E7D5B] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="bk-email"
-                  className="mb-1.5 block text-xs font-semibold text-[#183234]"
+                  className="mb-1.5 block text-xs font-semibold text-[#163626]"
                 >
                   Email Address *
                 </label>
@@ -936,14 +936,14 @@ function AppointmentBookingFlowInner() {
                   value={patientEmail}
                   onChange={(e) => setPatientEmail(e.target.value)}
                   placeholder="e.g. name@lumeramedical.example"
-                  className="h-11 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3.5 text-sm text-[#183234] focus:border-[#164B4F] focus:bg-white focus:outline-none"
+                  className="h-11 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3.5 text-sm text-[#163626] focus:border-[#2E7D5B] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="bk-phone"
-                  className="mb-1.5 block text-xs font-semibold text-[#183234]"
+                  className="mb-1.5 block text-xs font-semibold text-[#163626]"
                 >
                   Contact Phone Number *
                 </label>
@@ -954,12 +954,12 @@ function AppointmentBookingFlowInner() {
                   value={patientPhone}
                   onChange={(e) => setPatientPhone(e.target.value)}
                   placeholder="e.g. +94 77 000 1234"
-                  className="h-11 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3.5 text-sm text-[#183234] focus:border-[#164B4F] focus:bg-white focus:outline-none"
+                  className="h-11 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3.5 text-sm text-[#163626] focus:border-[#2E7D5B] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
-                <span className="mb-1.5 block text-xs font-semibold text-[#183234]">
+                <span className="mb-1.5 block text-xs font-semibold text-[#163626]">
                   Consultation Type *
                 </span>
                 <div className="grid grid-cols-2 gap-2.5">
@@ -976,10 +976,10 @@ function AppointmentBookingFlowInner() {
                           onClick={() => setConsultationType(mode)}
                           className={`h-11 rounded-sm border px-3 text-xs font-medium transition-colors ${
                             active
-                              ? 'border-[#164B4F] bg-[#164B4F] text-white'
+                              ? 'border-[#2E7D5B] bg-[#2E7D5B] text-white'
                               : supported
-                              ? 'border-[#DCE5E1] bg-[#F7F8F5] text-[#183234] hover:border-[#164B4F]'
-                              : 'cursor-not-allowed border-[#DCE5E1] bg-[#F7F8F5] text-[#9EB0AC]'
+                              ? 'border-[#C7E0CC] bg-[#F3FAF4] text-[#163626] hover:border-[#2E7D5B]'
+                              : 'cursor-not-allowed border-[#C7E0CC] bg-[#F3FAF4] text-[#8FB39B]'
                           }`}
                         >
                           {mode}
@@ -994,7 +994,7 @@ function AppointmentBookingFlowInner() {
             <div>
               <label
                 htmlFor="bk-reason"
-                className="mb-1.5 block text-xs font-semibold text-[#183234]"
+                className="mb-1.5 block text-xs font-semibold text-[#163626]"
               >
                 Appointment Reason (Optional, Non-Sensitive)
               </label>
@@ -1006,8 +1006,8 @@ function AppointmentBookingFlowInner() {
                     onClick={() => setReason(item)}
                     className={`rounded-sm border px-2.5 py-1 text-xs transition-colors ${
                       reason === item
-                        ? 'border-[#164B4F] bg-[#E8F1EE] font-medium text-[#164B4F]'
-                        : 'border-[#DCE5E1] bg-[#F7F8F5] text-[#647775] hover:border-[#7FA99B]'
+                        ? 'border-[#2E7D5B] bg-[#E1F2E4] font-medium text-[#2E7D5B]'
+                        : 'border-[#C7E0CC] bg-[#F3FAF4] text-[#4C6B5B] hover:border-[#74C69D]'
                     }`}
                   >
                     {item}
@@ -1021,21 +1021,21 @@ function AppointmentBookingFlowInner() {
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 placeholder="Brief non-sensitive visit category (e.g., Annual check-up)"
-                className="h-11 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3.5 text-sm text-[#183234] focus:border-[#164B4F] focus:bg-white focus:outline-none"
+                className="h-11 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3.5 text-sm text-[#163626] focus:border-[#2E7D5B] focus:bg-white focus:outline-none"
               />
             </div>
 
-            <div className="flex items-center justify-between gap-3 border-t border-[#DCE5E1] pt-5">
+            <div className="flex items-center justify-between gap-3 border-t border-[#C7E0CC] pt-5">
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="inline-flex h-11 items-center justify-center rounded-sm border border-[#DCE5E1] bg-white px-4 text-sm font-medium text-[#183234] hover:border-[#164B4F]"
+                className="inline-flex h-11 items-center justify-center rounded-sm border border-[#C7E0CC] bg-white px-4 text-sm font-medium text-[#163626] hover:border-[#2E7D5B]"
               >
                 &larr; Back to Date &amp; Time
               </button>
               <button
                 type="submit"
-                className="inline-flex h-11 items-center justify-center rounded-sm bg-[#164B4F] px-6 text-sm font-medium text-white transition-colors hover:bg-[#103A3D]"
+                className="inline-flex h-11 items-center justify-center rounded-sm bg-[#2E7D5B] px-6 text-sm font-medium text-white transition-colors hover:bg-[#236247]"
               >
                 Review Appointment &rarr;
               </button>
@@ -1046,30 +1046,30 @@ function AppointmentBookingFlowInner() {
 
       {/* STEP 5 — REVIEW APPOINTMENT */}
       {step === 5 && selectedDoctor && (
-        <section className="rounded-sm border border-[#DCE5E1] bg-white p-6 sm:p-8">
-          <div className="mb-6 border-b border-[#DCE5E1] pb-4">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#164B4F] uppercase">
+        <section className="rounded-sm border border-[#C7E0CC] bg-white p-6 sm:p-8">
+          <div className="mb-6 border-b border-[#C7E0CC] pb-4">
+            <p className="text-xs font-semibold tracking-[0.14em] text-[#2E7D5B] uppercase">
               Step 5 of 6
             </p>
-            <h2 className="mt-1 text-2xl font-semibold text-[#183234]">
+            <h2 className="mt-1 text-2xl font-semibold text-[#163626]">
               Review Your Appointment Summary
             </h2>
-            <p className="mt-1 text-sm text-[#647775]">
+            <p className="mt-1 text-sm text-[#4C6B5B]">
               Verify all consultation details before generating your demonstration confirmation.
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] p-5">
-              <div className="mb-3 flex items-center justify-between border-b border-[#DCE5E1] pb-2.5">
-                <h3 className="text-sm font-semibold text-[#183234]">
+            <div className="rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] p-5">
+              <div className="mb-3 flex items-center justify-between border-b border-[#C7E0CC] pb-2.5">
+                <h3 className="text-sm font-semibold text-[#163626]">
                   Clinical Appointment
                 </h3>
                 {!rescheduleTargetId && (
                   <button
                     type="button"
                     onClick={() => setStep(3)}
-                    className="text-xs font-medium text-[#164B4F] hover:underline"
+                    className="text-xs font-medium text-[#2E7D5B] hover:underline"
                   >
                     Edit Schedule
                   </button>
@@ -1077,65 +1077,65 @@ function AppointmentBookingFlowInner() {
               </div>
               <dl className="space-y-2.5 text-sm">
                 <div className="flex justify-between gap-2">
-                  <dt className="text-[#647775]">Specialty</dt>
-                  <dd className="font-medium text-[#183234]">{selectedDoctor.specialtyName}</dd>
+                  <dt className="text-[#4C6B5B]">Specialty</dt>
+                  <dd className="font-medium text-[#163626]">{selectedDoctor.specialtyName}</dd>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <dt className="text-[#647775]">Clinician</dt>
-                  <dd className="font-medium text-[#183234]">{selectedDoctor.name}</dd>
+                  <dt className="text-[#4C6B5B]">Clinician</dt>
+                  <dd className="font-medium text-[#163626]">{selectedDoctor.name}</dd>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <dt className="text-[#647775]">Date</dt>
-                  <dd className="font-medium text-[#183234]">{formatColomboDate(selectedDate)}</dd>
+                  <dt className="text-[#4C6B5B]">Date</dt>
+                  <dd className="font-medium text-[#163626]">{formatColomboDate(selectedDate)}</dd>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <dt className="text-[#647775]">Time (Asia/Colombo)</dt>
-                  <dd className="font-mono font-medium text-[#164B4F]">
+                  <dt className="text-[#4C6B5B]">Time (Asia/Colombo)</dt>
+                  <dd className="font-mono font-medium text-[#2E7D5B]">
                     {slotsForSelectedDate.find((s) => s.time === selectedTime)?.label ?? selectedTime}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <dt className="text-[#647775]">Format</dt>
-                  <dd className="font-medium text-[#183234]">{consultationType}</dd>
+                  <dt className="text-[#4C6B5B]">Format</dt>
+                  <dd className="font-medium text-[#163626]">{consultationType}</dd>
                 </div>
-                <div className="flex justify-between gap-2 border-t border-[#DCE5E1] pt-2.5">
-                  <dt className="font-medium text-[#183234]">Consultation Fee</dt>
-                  <dd className="font-mono font-semibold text-[#164B4F]">
+                <div className="flex justify-between gap-2 border-t border-[#C7E0CC] pt-2.5">
+                  <dt className="font-medium text-[#163626]">Consultation Fee</dt>
+                  <dd className="font-mono font-semibold text-[#2E7D5B]">
                     {formatLkr(selectedDoctor.consultationFeeLkr)}
                   </dd>
                 </div>
               </dl>
             </div>
 
-            <div className="rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] p-5">
-              <div className="mb-3 flex items-center justify-between border-b border-[#DCE5E1] pb-2.5">
-                <h3 className="text-sm font-semibold text-[#183234]">
+            <div className="rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] p-5">
+              <div className="mb-3 flex items-center justify-between border-b border-[#C7E0CC] pb-2.5">
+                <h3 className="text-sm font-semibold text-[#163626]">
                   Patient Contact Details
                 </h3>
                 <button
                   type="button"
                   onClick={() => setStep(4)}
-                  className="text-xs font-medium text-[#164B4F] hover:underline"
+                  className="text-xs font-medium text-[#2E7D5B] hover:underline"
                 >
                   Edit Details
                 </button>
               </div>
               <dl className="space-y-2.5 text-sm">
                 <div className="flex justify-between gap-2">
-                  <dt className="text-[#647775]">Patient Name</dt>
-                  <dd className="font-medium text-[#183234]">{patientName}</dd>
+                  <dt className="text-[#4C6B5B]">Patient Name</dt>
+                  <dd className="font-medium text-[#163626]">{patientName}</dd>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <dt className="text-[#647775]">Email</dt>
-                  <dd className="font-medium text-[#183234]">{patientEmail}</dd>
+                  <dt className="text-[#4C6B5B]">Email</dt>
+                  <dd className="font-medium text-[#163626]">{patientEmail}</dd>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <dt className="text-[#647775]">Phone</dt>
-                  <dd className="font-medium text-[#183234]">{patientPhone}</dd>
+                  <dt className="text-[#4C6B5B]">Phone</dt>
+                  <dd className="font-medium text-[#163626]">{patientPhone}</dd>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <dt className="text-[#647775]">Visit Reason</dt>
-                  <dd className="font-medium text-[#183234]">
+                  <dt className="text-[#4C6B5B]">Visit Reason</dt>
+                  <dd className="font-medium text-[#163626]">
                     {reason || 'Outpatient Consultation'}
                   </dd>
                 </div>
@@ -1143,25 +1143,25 @@ function AppointmentBookingFlowInner() {
             </div>
           </div>
 
-          <div className="mt-6 rounded-sm border border-[#DCE5E1] bg-[#E8F1EE] p-4 text-xs leading-relaxed text-[#183234]">
+          <div className="mt-6 rounded-sm border border-[#C7E0CC] bg-[#E1F2E4] p-4 text-xs leading-relaxed text-[#163626]">
             <p className="font-semibold">Demonstration Booking Scope Notice</p>
             <p className="mt-1">
               Confirming creates a local sample appointment inside your browser state only. It prevents duplicate selection within this browser demonstration but does not represent multi-user server locking, payment processing, or a genuine clinical reservation.
             </p>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#DCE5E1] pt-5">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#C7E0CC] pt-5">
             <button
               type="button"
               onClick={() => setStep(4)}
-              className="inline-flex h-11 items-center justify-center rounded-sm border border-[#DCE5E1] bg-white px-4 text-sm font-medium text-[#183234] hover:border-[#164B4F]"
+              className="inline-flex h-11 items-center justify-center rounded-sm border border-[#C7E0CC] bg-white px-4 text-sm font-medium text-[#163626] hover:border-[#2E7D5B]"
             >
               &larr; Edit Patient Details
             </button>
             <button
               type="button"
               onClick={handleConfirmBooking}
-              className="inline-flex h-11 items-center justify-center rounded-sm bg-[#164B4F] px-7 text-sm font-medium text-white transition-colors hover:bg-[#103A3D]"
+              className="inline-flex h-11 items-center justify-center rounded-sm bg-[#2E7D5B] px-7 text-sm font-medium text-white transition-colors hover:bg-[#236247]"
             >
               {rescheduleTargetId
                 ? 'Confirm Rescheduled Appointment'
@@ -1174,82 +1174,82 @@ function AppointmentBookingFlowInner() {
       {/* STEP 6 — CONFIRMATION */}
       {step === 6 && confirmedAppointment && (
         <section className="space-y-6">
-          <div className="rounded-sm border border-[#164B4F] bg-white p-6 sm:p-8">
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#DCE5E1] pb-5">
+          <div className="rounded-sm border border-[#2E7D5B] bg-white p-6 sm:p-8">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#C7E0CC] pb-5">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-sm bg-[#E8F1EE] px-2.5 py-1 text-xs font-semibold text-[#164B4F]">
+                <span className="inline-flex items-center gap-1.5 rounded-sm bg-[#E1F2E4] px-2.5 py-1 text-xs font-semibold text-[#2E7D5B]">
                   <CheckIcon className="h-3.5 w-3.5" />
                   Demo Booking Logged — Sample Mode
                 </span>
-                <h2 className="mt-3 text-2xl font-semibold text-[#183234]">
+                <h2 className="mt-3 text-2xl font-semibold text-[#163626]">
                   {rescheduleTargetId
                     ? 'Your Demonstration Appointment Has Been Rescheduled'
                     : 'Your Demonstration Appointment Is Confirmed'}
                 </h2>
-                <p className="mt-1 text-sm text-[#647775]">
+                <p className="mt-1 text-sm text-[#4C6B5B]">
                   Created in local demonstration mode — this is not a real medical reservation at a live clinic.
                 </p>
               </div>
-              <div className="rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-4 py-3 text-right">
-                <p className="text-[11px] font-medium text-[#647775] uppercase">
+              <div className="rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-4 py-3 text-right">
+                <p className="text-[11px] font-medium text-[#4C6B5B] uppercase">
                   Sample Reference
                 </p>
-                <p className="mt-0.5 font-mono text-lg font-semibold text-[#164B4F]">
+                <p className="mt-0.5 font-mono text-lg font-semibold text-[#2E7D5B]">
                   {confirmedAppointment.referenceCode}
                 </p>
               </div>
             </div>
 
             <dl className="mt-6 grid grid-cols-1 gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] p-3.5">
-                <dt className="text-xs text-[#647775]">Clinician</dt>
-                <dd className="mt-1 font-semibold text-[#183234]">
+              <div className="rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] p-3.5">
+                <dt className="text-xs text-[#4C6B5B]">Clinician</dt>
+                <dd className="mt-1 font-semibold text-[#163626]">
                   {confirmedAppointment.doctorName}
                 </dd>
-                <dd className="text-xs text-[#164B4F]">
+                <dd className="text-xs text-[#2E7D5B]">
                   {confirmedAppointment.specialtyName}
                 </dd>
               </div>
-              <div className="rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] p-3.5">
-                <dt className="text-xs text-[#647775]">Date &amp; Time</dt>
-                <dd className="mt-1 font-semibold text-[#183234]">
+              <div className="rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] p-3.5">
+                <dt className="text-xs text-[#4C6B5B]">Date &amp; Time</dt>
+                <dd className="mt-1 font-semibold text-[#163626]">
                   {formatColomboDate(confirmedAppointment.date)}
                 </dd>
-                <dd className="font-mono text-xs text-[#164B4F]">
+                <dd className="font-mono text-xs text-[#2E7D5B]">
                   {slotsForSelectedDate.find((s) => s.time === confirmedAppointment.time)?.label ??
                     confirmedAppointment.time}{' '}
                   (Asia/Colombo)
                 </dd>
               </div>
-              <div className="rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] p-3.5">
-                <dt className="text-xs text-[#647775]">Consultation Format</dt>
-                <dd className="mt-1 font-semibold text-[#183234]">
+              <div className="rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] p-3.5">
+                <dt className="text-xs text-[#4C6B5B]">Consultation Format</dt>
+                <dd className="mt-1 font-semibold text-[#163626]">
                   {confirmedAppointment.consultationType}
                 </dd>
-                <dd className="text-xs text-[#647775]">
+                <dd className="text-xs text-[#4C6B5B]">
                   {confirmedAppointment.location}
                 </dd>
               </div>
-              <div className="rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] p-3.5">
-                <dt className="text-xs text-[#647775]">Sample Fee (Pay at Clinic)</dt>
-                <dd className="mt-1 font-mono font-semibold text-[#183234]">
+              <div className="rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] p-3.5">
+                <dt className="text-xs text-[#4C6B5B]">Sample Fee (Pay at Clinic)</dt>
+                <dd className="mt-1 font-mono font-semibold text-[#163626]">
                   {formatLkr(confirmedAppointment.feeLkr)}
                 </dd>
-                <dd className="text-xs text-[#647775]">Demo summary only</dd>
+                <dd className="text-xs text-[#4C6B5B]">Demo summary only</dd>
               </div>
             </dl>
 
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/patient/dashboard"
-                className="inline-flex h-11 items-center justify-center rounded-sm bg-[#164B4F] px-6 text-sm font-medium text-white transition-colors hover:bg-[#103A3D]"
+                className="inline-flex h-11 items-center justify-center rounded-sm bg-[#2E7D5B] px-6 text-sm font-medium text-white transition-colors hover:bg-[#236247]"
               >
                 View My Appointments
               </Link>
               <button
                 type="button"
                 onClick={handleStartOver}
-                className="inline-flex h-11 items-center justify-center rounded-sm border border-[#DCE5E1] bg-white px-5 text-sm font-medium text-[#183234] hover:border-[#164B4F]"
+                className="inline-flex h-11 items-center justify-center rounded-sm border border-[#C7E0CC] bg-white px-5 text-sm font-medium text-[#163626] hover:border-[#2E7D5B]"
               >
                 Book Another Appointment
               </button>

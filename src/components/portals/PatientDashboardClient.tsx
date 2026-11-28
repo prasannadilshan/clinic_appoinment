@@ -153,18 +153,18 @@ export function PatientDashboardClient({ oauthUser }: PatientDashboardClientProp
   return (
     <div className="space-y-8">
       {/* Header Welcome Card */}
-      <div className="rounded-sm border border-[#DCE5E1] bg-white p-6 sm:p-8">
+      <div className="rounded-sm border border-[#C7E0CC] bg-white p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <span className="inline-block rounded-sm bg-[#E8F1EE] px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-[#164B4F] uppercase">
+            <span className="inline-block rounded-sm bg-[#E1F2E4] px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-[#2E7D5B] uppercase">
               {oauthUser
                 ? 'OAuth Signed-In View + Demo Sample Appointments'
                 : 'Demo Patient Preview — Fictional Sample Records Only'}
             </span>
-            <h1 className="mt-2.5 text-2xl font-semibold tracking-tight text-[#183234] sm:text-3xl">
+            <h1 className="mt-2.5 text-2xl font-semibold tracking-tight text-[#163626] sm:text-3xl">
               Welcome, {oauthUser?.name ?? demoPatient?.name ?? 'Demo Patient'}
             </h1>
-            <p className="mt-1 text-sm text-[#647775]">
+            <p className="mt-1 text-sm text-[#4C6B5B]">
               All schedules, references, and notifications shown here are non-sensitive fictional demonstration data in Asia/Colombo time. No real patient health records are stored or accessed.
             </p>
           </div>
@@ -172,20 +172,20 @@ export function PatientDashboardClient({ oauthUser }: PatientDashboardClientProp
           <div className="flex flex-wrap gap-2.5">
             <Link
               href="/appointments/book"
-              className="inline-flex h-10 items-center justify-center rounded-sm bg-[#164B4F] px-5 text-xs font-medium text-white hover:bg-[#103A3D]"
+              className="inline-flex h-10 items-center justify-center rounded-sm bg-[#2E7D5B] px-5 text-xs font-medium text-white hover:bg-[#236247]"
             >
               + Book New Appointment
             </Link>
             <Link
               href="/doctors"
-              className="inline-flex h-10 items-center justify-center rounded-sm border border-[#DCE5E1] bg-white px-4 text-xs font-medium text-[#183234] hover:border-[#164B4F]"
+              className="inline-flex h-10 items-center justify-center rounded-sm border border-[#C7E0CC] bg-white px-4 text-xs font-medium text-[#163626] hover:border-[#2E7D5B]"
             >
               Doctor Directory
             </Link>
             <button
               type="button"
               onClick={resetDemoData}
-              className="inline-flex h-10 items-center gap-1.5 rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3.5 text-xs font-medium text-[#183234] hover:border-[#164B4F]"
+              className="inline-flex h-10 items-center gap-1.5 rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3.5 text-xs font-medium text-[#163626] hover:border-[#2E7D5B]"
             >
               <ResetIcon className="h-3.5 w-3.5" />
               Reset Demo
@@ -197,7 +197,7 @@ export function PatientDashboardClient({ oauthUser }: PatientDashboardClientProp
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Appointments Main Column */}
         <div className="space-y-6 lg:col-span-8">
-          <div className="flex items-center justify-between border-b border-[#DCE5E1] pb-3">
+          <div className="flex items-center justify-between border-b border-[#C7E0CC] pb-3">
             <div className="flex gap-2" role="tablist" aria-label="Patient appointment sections">
               <button
                 type="button"
@@ -206,8 +206,8 @@ export function PatientDashboardClient({ oauthUser }: PatientDashboardClientProp
                 onClick={() => setActiveTab('upcoming')}
                 className={`rounded-sm px-4 py-2 text-xs font-semibold transition-colors ${
                   activeTab === 'upcoming'
-                    ? 'bg-[#164B4F] text-white'
-                    : 'border border-[#DCE5E1] bg-white text-[#183234] hover:border-[#164B4F]'
+                    ? 'bg-[#2E7D5B] text-white'
+                    : 'border border-[#C7E0CC] bg-white text-[#163626] hover:border-[#2E7D5B]'
                 }`}
               >
                 Upcoming Appointments ({upcomingAppointments.length})
@@ -219,8 +219,8 @@ export function PatientDashboardClient({ oauthUser }: PatientDashboardClientProp
                 onClick={() => setActiveTab('past')}
                 className={`rounded-sm px-4 py-2 text-xs font-semibold transition-colors ${
                   activeTab === 'past'
-                    ? 'bg-[#164B4F] text-white'
-                    : 'border border-[#DCE5E1] bg-white text-[#183234] hover:border-[#164B4F]'
+                    ? 'bg-[#2E7D5B] text-white'
+                    : 'border border-[#C7E0CC] bg-white text-[#163626] hover:border-[#2E7D5B]'
                 }`}
               >
                 Past &amp; Cancelled ({pastAppointments.length})
@@ -229,13 +229,13 @@ export function PatientDashboardClient({ oauthUser }: PatientDashboardClientProp
           </div>
 
           {displayList.length === 0 ? (
-            <div className="rounded-sm border border-[#DCE5E1] bg-white p-8 text-center">
-              <p className="text-sm font-medium text-[#183234]">
+            <div className="rounded-sm border border-[#C7E0CC] bg-white p-8 text-center">
+              <p className="text-sm font-medium text-[#163626]">
                 No {activeTab} demo appointments currently in your list.
               </p>
               <Link
                 href="/appointments/book"
-                className="mt-4 inline-flex h-10 items-center justify-center rounded-sm bg-[#164B4F] px-5 text-xs font-medium text-white"
+                className="mt-4 inline-flex h-10 items-center justify-center rounded-sm bg-[#2E7D5B] px-5 text-xs font-medium text-white"
               >
                 Book a Demo Consultation
               </Link>
@@ -250,55 +250,55 @@ export function PatientDashboardClient({ oauthUser }: PatientDashboardClientProp
                 return (
                   <article
                     key={apt.id}
-                    className="rounded-sm border border-[#DCE5E1] bg-white p-5"
+                    className="rounded-sm border border-[#C7E0CC] bg-white p-5"
                   >
-                    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#DCE5E1] pb-4">
+                    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#C7E0CC] pb-4">
                       <div>
                         <div className="flex flex-wrap items-center gap-2.5">
-                          <span className="font-mono text-xs font-medium text-[#647775]">
+                          <span className="font-mono text-xs font-medium text-[#4C6B5B]">
                             {apt.referenceCode}
                           </span>
                           <StatusBadge status={apt.status} />
                         </div>
-                        <h2 className="mt-2 text-lg font-semibold text-[#183234]">
+                        <h2 className="mt-2 text-lg font-semibold text-[#163626]">
                           {apt.doctorName}
                         </h2>
-                        <p className="text-xs font-medium text-[#164B4F]">
+                        <p className="text-xs font-medium text-[#2E7D5B]">
                           {apt.specialtyName}
                         </p>
                       </div>
 
                       <div className="text-left sm:text-right">
-                        <p className="text-sm font-semibold text-[#183234]">
+                        <p className="text-sm font-semibold text-[#163626]">
                           {formatColomboDate(apt.date)}
                         </p>
-                        <p className="font-mono text-xs font-medium text-[#164B4F]">
+                        <p className="font-mono text-xs font-medium text-[#2E7D5B]">
                           {formatSlotTime12h(apt.time)} (Asia/Colombo)
                         </p>
-                        <p className="mt-1 font-mono text-xs text-[#647775]">
+                        <p className="mt-1 font-mono text-xs text-[#4C6B5B]">
                           {formatLkr(apt.feeLkr)}
                         </p>
                       </div>
                     </div>
 
-                    <div className="mt-4 grid grid-cols-1 gap-2 text-xs text-[#647775] sm:grid-cols-2">
+                    <div className="mt-4 grid grid-cols-1 gap-2 text-xs text-[#4C6B5B] sm:grid-cols-2">
                       <p>
-                        <span className="font-medium text-[#183234]">Format:</span>{' '}
+                        <span className="font-medium text-[#163626]">Format:</span>{' '}
                         {apt.consultationType}
                       </p>
                       <p>
-                        <span className="font-medium text-[#183234]">Location:</span>{' '}
+                        <span className="font-medium text-[#163626]">Location:</span>{' '}
                         {apt.location}
                       </p>
                       {apt.reason && (
                         <p className="sm:col-span-2">
-                          <span className="font-medium text-[#183234]">Note:</span>{' '}
+                          <span className="font-medium text-[#163626]">Note:</span>{' '}
                           {apt.reason}
                         </p>
                       )}
                     </div>
 
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#DCE5E1] pt-4">
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#C7E0CC] pt-4">
                       <button
                         type="button"
                         onClick={() =>
@@ -310,7 +310,7 @@ export function PatientDashboardClient({ oauthUser }: PatientDashboardClientProp
                                 : 'Confirmation',
                           })
                         }
-                        className="text-xs font-medium text-[#164B4F] underline-offset-4 hover:underline"
+                        className="text-xs font-medium text-[#2E7D5B] underline-offset-4 hover:underline"
                       >
                         Preview Email / SMS Notifications
                       </button>
@@ -320,7 +320,7 @@ export function PatientDashboardClient({ oauthUser }: PatientDashboardClientProp
                           <button
                             type="button"
                             onClick={() => openReschedule(apt)}
-                            className="inline-flex h-9 items-center justify-center rounded-sm border border-[#164B4F] bg-white px-3.5 text-xs font-medium text-[#164B4F] hover:bg-[#E8F1EE]"
+                            className="inline-flex h-9 items-center justify-center rounded-sm border border-[#2E7D5B] bg-white px-3.5 text-xs font-medium text-[#2E7D5B] hover:bg-[#E1F2E4]"
                           >
                             Reschedule
                           </button>
@@ -344,21 +344,21 @@ export function PatientDashboardClient({ oauthUser }: PatientDashboardClientProp
           {rescheduleApt && (
             <section
               aria-label="Reschedule Appointment"
-              className="rounded-sm border border-[#164B4F] bg-white p-6"
+              className="rounded-sm border border-[#2E7D5B] bg-white p-6"
             >
-              <div className="flex items-start justify-between gap-3 border-b border-[#DCE5E1] pb-4">
+              <div className="flex items-start justify-between gap-3 border-b border-[#C7E0CC] pb-4">
                 <div>
-                  <p className="text-xs font-semibold tracking-wider text-[#164B4F] uppercase">
+                  <p className="text-xs font-semibold tracking-wider text-[#2E7D5B] uppercase">
                     Reschedule Demo Appointment
                   </p>
-                  <h2 className="mt-1 text-lg font-semibold text-[#183234]">
+                  <h2 className="mt-1 text-lg font-semibold text-[#163626]">
                     {rescheduleApt.doctorName} ({rescheduleApt.referenceCode})
                   </h2>
                 </div>
                 <button
                   type="button"
                   onClick={() => setRescheduleApt(null)}
-                  className="text-xs font-medium text-[#647775] hover:text-[#183234]"
+                  className="text-xs font-medium text-[#4C6B5B] hover:text-[#163626]"
                 >
                   Close
                 </button>
@@ -377,9 +377,9 @@ export function PatientDashboardClient({ oauthUser }: PatientDashboardClientProp
                 <div>
                   <label
                     htmlFor="pat-resched-date"
-                    className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#183234]"
+                    className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#163626]"
                   >
-                    <CalendarIcon className="h-3.5 w-3.5 text-[#164B4F]" />
+                    <CalendarIcon className="h-3.5 w-3.5 text-[#2E7D5B]" />
                     Select New Date
                   </label>
                   <input
@@ -394,26 +394,26 @@ export function PatientDashboardClient({ oauthUser }: PatientDashboardClientProp
                         setRescheduleError(null);
                       }
                     }}
-                    className="h-11 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3 text-sm text-[#183234]"
+                    className="h-11 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3 text-sm text-[#163626]"
                   />
                 </div>
 
                 <div>
-                  <p className="mb-1.5 text-xs font-semibold text-[#183234]">
+                  <p className="mb-1.5 text-xs font-semibold text-[#163626]">
                     Clinician Working Days
                   </p>
-                  <p className="flex h-11 items-center rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3 text-xs text-[#647775]">
+                  <p className="flex h-11 items-center rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3 text-xs text-[#4C6B5B]">
                     {rescheduleDoctor?.schedule.workingDays.join(', ') ?? 'Mon–Fri'} (Asia/Colombo)
                   </p>
                 </div>
               </div>
 
               <div className="mt-4">
-                <p className="mb-2 text-xs font-semibold text-[#183234]">
+                <p className="mb-2 text-xs font-semibold text-[#163626]">
                   Available Slots on {formatColomboDate(rescheduleDate)}
                 </p>
                 {rescheduleSlots.length === 0 ? (
-                  <p className="text-xs text-[#647775]">
+                  <p className="text-xs text-[#4C6B5B]">
                     Clinician is not scheduled on this day. Please choose a working day above.
                   </p>
                 ) : (
@@ -429,10 +429,10 @@ export function PatientDashboardClient({ oauthUser }: PatientDashboardClientProp
                           onClick={() => setRescheduleTime(slot.time)}
                           className={`rounded-sm border px-2.5 py-2 font-mono text-xs ${
                             slot.status === 'selected'
-                              ? 'border-[#164B4F] bg-[#164B4F] font-semibold text-white'
+                              ? 'border-[#2E7D5B] bg-[#2E7D5B] font-semibold text-white'
                               : open
-                              ? 'border-[#B8CCC5] bg-white text-[#183234] hover:border-[#164B4F]'
-                              : 'cursor-not-allowed border-[#DCE5E1] bg-[#E8F1EE] text-[#647775] line-through'
+                              ? 'border-[#A7D3B1] bg-white text-[#163626] hover:border-[#2E7D5B]'
+                              : 'cursor-not-allowed border-[#C7E0CC] bg-[#E1F2E4] text-[#4C6B5B] line-through'
                           }`}
                         >
                           {slot.label}
@@ -443,18 +443,18 @@ export function PatientDashboardClient({ oauthUser }: PatientDashboardClientProp
                 )}
               </div>
 
-              <div className="mt-5 flex justify-end gap-2.5 border-t border-[#DCE5E1] pt-4">
+              <div className="mt-5 flex justify-end gap-2.5 border-t border-[#C7E0CC] pt-4">
                 <button
                   type="button"
                   onClick={() => setRescheduleApt(null)}
-                  className="inline-flex h-10 items-center justify-center rounded-sm border border-[#DCE5E1] bg-white px-4 text-xs font-medium text-[#183234]"
+                  className="inline-flex h-10 items-center justify-center rounded-sm border border-[#C7E0CC] bg-white px-4 text-xs font-medium text-[#163626]"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={handleConfirmReschedule}
-                  className="inline-flex h-10 items-center justify-center rounded-sm bg-[#164B4F] px-5 text-xs font-medium text-white hover:bg-[#103A3D]"
+                  className="inline-flex h-10 items-center justify-center rounded-sm bg-[#2E7D5B] px-5 text-xs font-medium text-white hover:bg-[#236247]"
                 >
                   Save New Time
                 </button>
@@ -472,46 +472,46 @@ export function PatientDashboardClient({ oauthUser }: PatientDashboardClientProp
 
         {/* Right Sidebar Info */}
         <aside className="space-y-6 lg:col-span-4">
-          <div className="rounded-sm border border-[#DCE5E1] bg-white p-5">
-            <h2 className="text-sm font-semibold text-[#183234]">
+          <div className="rounded-sm border border-[#C7E0CC] bg-white p-5">
+            <h2 className="text-sm font-semibold text-[#163626]">
               Demo Patient Profile (Non-Sensitive)
             </h2>
             <dl className="mt-4 space-y-2.5 text-xs">
               <div>
-                <dt className="text-[#647775]">Display Name</dt>
-                <dd className="font-medium text-[#183234]">
+                <dt className="text-[#4C6B5B]">Display Name</dt>
+                <dd className="font-medium text-[#163626]">
                   {oauthUser?.name ?? demoPatient?.name}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#647775]">Demo Email</dt>
-                <dd className="font-medium text-[#183234]">
+                <dt className="text-[#4C6B5B]">Demo Email</dt>
+                <dd className="font-medium text-[#163626]">
                   {oauthUser?.email ?? demoPatient?.email}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#647775]">Sample Phone</dt>
-                <dd className="font-mono font-medium text-[#183234]">
+                <dt className="text-[#4C6B5B]">Sample Phone</dt>
+                <dd className="font-mono font-medium text-[#163626]">
                   {demoPatient?.phone}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#647775]">Preferred Location</dt>
-                <dd className="font-medium text-[#183234]">
+                <dt className="text-[#4C6B5B]">Preferred Location</dt>
+                <dd className="font-medium text-[#163626]">
                   {demoPatient?.preferredLocation}
                 </dd>
               </div>
             </dl>
           </div>
 
-          <div className="rounded-sm border border-[#DCE5E1] bg-[#E8F1EE] p-5 text-xs leading-relaxed text-[#183234]">
+          <div className="rounded-sm border border-[#C7E0CC] bg-[#E1F2E4] p-5 text-xs leading-relaxed text-[#163626]">
             <h2 className="font-semibold">Clinic Support &amp; Urgent Care</h2>
             <p className="mt-1.5">
               For planned changes, reschedule directly above. In a medical emergency, call Sri Lanka 1990 Suwa Seriya or go straight to your nearest emergency treatment unit.
             </p>
             <Link
               href="/contact"
-              className="mt-3 inline-block font-semibold text-[#164B4F] underline-offset-4 hover:underline"
+              className="mt-3 inline-block font-semibold text-[#2E7D5B] underline-offset-4 hover:underline"
             >
               Clinic Contact Details &rarr;
             </Link>

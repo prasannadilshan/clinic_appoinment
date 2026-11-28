@@ -117,43 +117,43 @@ export function AdminAppointmentsClient() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs font-semibold tracking-[0.14em] text-[#164B4F] uppercase">
+        <p className="text-xs font-semibold tracking-[0.14em] text-[#2E7D5B] uppercase">
           Appointment Management (Demo State)
         </p>
-        <h1 className="mt-1 text-2xl font-semibold text-[#183234]">
+        <h1 className="mt-1 text-2xl font-semibold text-[#163626]">
           All Clinic Appointments ({filtered.length})
         </h1>
       </div>
 
       {/* Filters */}
-      <section className="rounded-sm border border-[#DCE5E1] bg-white p-4 sm:p-5">
+      <section className="rounded-sm border border-[#C7E0CC] bg-white p-4 sm:p-5">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <label htmlFor="adm-apt-search" className="mb-1 block text-xs font-medium text-[#183234]">
+            <label htmlFor="adm-apt-search" className="mb-1 block text-xs font-medium text-[#163626]">
               Search Reference, Patient, or Doctor
             </label>
             <div className="relative">
-              <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#647775]" />
+              <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4C6B5B]" />
               <input
                 id="adm-apt-search"
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="LM-2026-... or patient name"
-                className="h-10 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] pl-9 pr-3 text-xs text-[#183234] focus:border-[#164B4F] focus:bg-white focus:outline-none"
+                className="h-10 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] pl-9 pr-3 text-xs text-[#163626] focus:border-[#2E7D5B] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
 
           <div className="lg:col-span-3">
-            <label htmlFor="adm-apt-doc" className="mb-1 block text-xs font-medium text-[#183234]">
+            <label htmlFor="adm-apt-doc" className="mb-1 block text-xs font-medium text-[#163626]">
               Filter by Doctor
             </label>
             <select
               id="adm-apt-doc"
               value={doctorFilter}
               onChange={(e) => setDoctorFilter(e.target.value)}
-              className="h-10 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3 text-xs text-[#183234]"
+              className="h-10 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3 text-xs text-[#163626]"
             >
               <option value="all">All Clinicians</option>
               {doctors.map((d) => (
@@ -165,7 +165,7 @@ export function AdminAppointmentsClient() {
           </div>
 
           <div className="lg:col-span-2">
-            <label htmlFor="adm-apt-status" className="mb-1 block text-xs font-medium text-[#183234]">
+            <label htmlFor="adm-apt-status" className="mb-1 block text-xs font-medium text-[#163626]">
               Status
             </label>
             <select
@@ -174,7 +174,7 @@ export function AdminAppointmentsClient() {
               onChange={(e) =>
                 setStatusFilter(e.target.value as 'All' | AppointmentStatus)
               }
-              className="h-10 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3 text-xs text-[#183234]"
+              className="h-10 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3 text-xs text-[#163626]"
             >
               {STATUS_OPTIONS.map((st) => (
                 <option key={st} value={st}>
@@ -185,7 +185,7 @@ export function AdminAppointmentsClient() {
           </div>
 
           <div className="lg:col-span-3">
-            <label htmlFor="adm-apt-date" className="mb-1 block text-xs font-medium text-[#183234]">
+            <label htmlFor="adm-apt-date" className="mb-1 block text-xs font-medium text-[#163626]">
               Filter by Date
             </label>
             <div className="flex gap-2">
@@ -194,7 +194,7 @@ export function AdminAppointmentsClient() {
                 type="date"
                 value={dateFilter}
                 onChange={(e) => setDateFilter(e.target.value)}
-                className="h-10 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3 text-xs text-[#183234]"
+                className="h-10 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3 text-xs text-[#163626]"
               />
               {(dateFilter || search || doctorFilter !== 'all' || statusFilter !== 'All') && (
                 <button
@@ -205,7 +205,7 @@ export function AdminAppointmentsClient() {
                     setDoctorFilter('all');
                     setStatusFilter('All');
                   }}
-                  className="shrink-0 rounded-sm border border-[#DCE5E1] bg-white px-3 text-xs font-medium text-[#164B4F] hover:border-[#164B4F]"
+                  className="shrink-0 rounded-sm border border-[#C7E0CC] bg-white px-3 text-xs font-medium text-[#2E7D5B] hover:border-[#2E7D5B]"
                 >
                   Clear
                 </button>
@@ -218,16 +218,16 @@ export function AdminAppointmentsClient() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Table / Cards List */}
         <section className={selectedApt ? 'lg:col-span-7' : 'lg:col-span-12'}>
-          <div className="overflow-hidden rounded-sm border border-[#DCE5E1] bg-white">
+          <div className="overflow-hidden rounded-sm border border-[#C7E0CC] bg-white">
             {filtered.length === 0 ? (
-              <div className="p-8 text-center text-sm text-[#647775]">
+              <div className="p-8 text-center text-sm text-[#4C6B5B]">
                 No sample appointments match the selected filters.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[680px] border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#DCE5E1] bg-[#F7F8F5] text-[11px] font-semibold text-[#647775] uppercase">
+                    <tr className="border-b border-[#C7E0CC] bg-[#F3FAF4] text-[11px] font-semibold text-[#4C6B5B] uppercase">
                       <th className="px-4 py-3">Ref / Date</th>
                       <th className="px-4 py-3">Patient (Demo)</th>
                       <th className="px-4 py-3">Clinician</th>
@@ -235,30 +235,30 @@ export function AdminAppointmentsClient() {
                       <th className="px-4 py-3 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#DCE5E1]">
+                  <tbody className="divide-y divide-[#C7E0CC]">
                     {filtered.map((apt) => (
                       <tr
                         key={apt.id}
                         className={
-                          selectedAptId === apt.id ? 'bg-[#E8F1EE]/50' : 'hover:bg-[#F7F8F5]'
+                          selectedAptId === apt.id ? 'bg-[#E1F2E4]/50' : 'hover:bg-[#F3FAF4]'
                         }
                       >
                         <td className="px-4 py-3">
-                          <p className="font-mono font-semibold text-[#164B4F]">
+                          <p className="font-mono font-semibold text-[#2E7D5B]">
                             {apt.referenceCode}
                           </p>
-                          <p className="mt-0.5 text-[#183234]">
+                          <p className="mt-0.5 text-[#163626]">
                             {formatColomboDate(apt.date)} &middot;{' '}
                             <span className="font-mono">{formatSlotTime12h(apt.time)}</span>
                           </p>
                         </td>
                         <td className="px-4 py-3">
-                          <p className="font-medium text-[#183234]">{apt.patientName}</p>
-                          <p className="text-[11px] text-[#647775]">{apt.consultationType}</p>
+                          <p className="font-medium text-[#163626]">{apt.patientName}</p>
+                          <p className="text-[11px] text-[#4C6B5B]">{apt.consultationType}</p>
                         </td>
                         <td className="px-4 py-3">
-                          <p className="font-medium text-[#183234]">{apt.doctorName}</p>
-                          <p className="text-[11px] text-[#647775]">{apt.specialtyName}</p>
+                          <p className="font-medium text-[#163626]">{apt.doctorName}</p>
+                          <p className="text-[11px] text-[#4C6B5B]">{apt.specialtyName}</p>
                         </td>
                         <td className="px-4 py-3">
                           <StatusBadge status={apt.status} />
@@ -268,7 +268,7 @@ export function AdminAppointmentsClient() {
                             <button
                               type="button"
                               onClick={() => handleOpenDetail(apt)}
-                              className="rounded-sm border border-[#DCE5E1] bg-white px-2.5 py-1 text-[11px] font-medium text-[#183234] hover:border-[#164B4F]"
+                              className="rounded-sm border border-[#C7E0CC] bg-white px-2.5 py-1 text-[11px] font-medium text-[#163626] hover:border-[#2E7D5B]"
                             >
                               Manage
                             </button>
@@ -276,7 +276,7 @@ export function AdminAppointmentsClient() {
                               <button
                                 type="button"
                                 onClick={() => updateAppointmentStatus(apt.id, 'Confirmed')}
-                                className="rounded-sm bg-[#164B4F] px-2.5 py-1 text-[11px] font-medium text-white"
+                                className="rounded-sm bg-[#2E7D5B] px-2.5 py-1 text-[11px] font-medium text-white"
                               >
                                 Confirm
                               </button>
@@ -305,21 +305,21 @@ export function AdminAppointmentsClient() {
         {selectedApt && (
           <aside
             aria-label="Appointment Details"
-            className="rounded-sm border border-[#164B4F] bg-white p-5 lg:col-span-5"
+            className="rounded-sm border border-[#2E7D5B] bg-white p-5 lg:col-span-5"
           >
-            <div className="flex items-start justify-between gap-2 border-b border-[#DCE5E1] pb-3">
+            <div className="flex items-start justify-between gap-2 border-b border-[#C7E0CC] pb-3">
               <div>
-                <p className="font-mono text-xs font-semibold text-[#164B4F]">
+                <p className="font-mono text-xs font-semibold text-[#2E7D5B]">
                   {selectedApt.referenceCode}
                 </p>
-                <h2 className="mt-0.5 text-lg font-semibold text-[#183234]">
+                <h2 className="mt-0.5 text-lg font-semibold text-[#163626]">
                   {selectedApt.patientName}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedAptId(null)}
-                className="text-xs font-medium text-[#647775] hover:text-[#183234]"
+                className="text-xs font-medium text-[#4C6B5B] hover:text-[#163626]"
               >
                 Close
               </button>
@@ -327,30 +327,30 @@ export function AdminAppointmentsClient() {
 
             <dl className="mt-4 space-y-2 text-xs">
               <div className="flex justify-between">
-                <dt className="text-[#647775]">Status</dt>
+                <dt className="text-[#4C6B5B]">Status</dt>
                 <dd><StatusBadge status={selectedApt.status} /></dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-[#647775]">Clinician</dt>
-                <dd className="font-medium text-[#183234]">{selectedApt.doctorName}</dd>
+                <dt className="text-[#4C6B5B]">Clinician</dt>
+                <dd className="font-medium text-[#163626]">{selectedApt.doctorName}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-[#647775]">Current Slot</dt>
-                <dd className="font-mono font-medium text-[#183234]">
+                <dt className="text-[#4C6B5B]">Current Slot</dt>
+                <dd className="font-mono font-medium text-[#163626]">
                   {formatColomboDate(selectedApt.date)} · {formatSlotTime12h(selectedApt.time)}
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-[#647775]">Contact</dt>
-                <dd className="text-[#183234]">{selectedApt.patientPhone}</dd>
+                <dt className="text-[#4C6B5B]">Contact</dt>
+                <dd className="text-[#163626]">{selectedApt.patientPhone}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-[#647775]">Fee (Sample)</dt>
-                <dd className="font-mono font-medium text-[#183234]">{formatLkr(selectedApt.feeLkr)}</dd>
+                <dt className="text-[#4C6B5B]">Fee (Sample)</dt>
+                <dd className="font-mono font-medium text-[#163626]">{formatLkr(selectedApt.feeLkr)}</dd>
               </div>
             </dl>
 
-            <div className="mt-5 flex flex-wrap gap-2 border-t border-[#DCE5E1] pt-4">
+            <div className="mt-5 flex flex-wrap gap-2 border-t border-[#C7E0CC] pt-4">
               {(['Confirmed', 'Completed', 'Cancelled'] as AppointmentStatus[]).map(
                 (st) => (
                   <button
@@ -360,8 +360,8 @@ export function AdminAppointmentsClient() {
                     onClick={() => updateAppointmentStatus(selectedApt.id, st)}
                     className={`rounded-sm border px-3 py-1.5 text-xs font-medium ${
                       selectedApt.status === st
-                        ? 'cursor-not-allowed border-[#DCE5E1] bg-[#F7F8F5] text-[#647775]'
-                        : 'border-[#164B4F] bg-white text-[#164B4F] hover:bg-[#E8F1EE]'
+                        ? 'cursor-not-allowed border-[#C7E0CC] bg-[#F3FAF4] text-[#4C6B5B]'
+                        : 'border-[#2E7D5B] bg-white text-[#2E7D5B] hover:bg-[#E1F2E4]'
                     }`}
                   >
                     Mark {st}
@@ -370,15 +370,15 @@ export function AdminAppointmentsClient() {
               )}
             </div>
 
-            <div className="mt-5 border-t border-[#DCE5E1] pt-4">
-              <h3 className="text-xs font-semibold text-[#183234] uppercase">
+            <div className="mt-5 border-t border-[#C7E0CC] pt-4">
+              <h3 className="text-xs font-semibold text-[#163626] uppercase">
                 Reschedule Appointment
               </h3>
               {actionError && (
                 <p className="mt-2 text-xs text-[#842C2C]">{actionError}</p>
               )}
               <div className="mt-3">
-                <label htmlFor="adm-resched-date" className="mb-1 block text-xs text-[#647775]">
+                <label htmlFor="adm-resched-date" className="mb-1 block text-xs text-[#4C6B5B]">
                   New Date (Asia/Colombo)
                 </label>
                 <input
@@ -392,13 +392,13 @@ export function AdminAppointmentsClient() {
                       setRescheduleTime('');
                     }
                   }}
-                  className="h-9 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-2.5 text-xs text-[#183234]"
+                  className="h-9 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-2.5 text-xs text-[#163626]"
                 />
               </div>
 
               <div className="mt-3 grid grid-cols-3 gap-1.5">
                 {availableSlotsForReschedule.length === 0 ? (
-                  <p className="col-span-3 text-xs text-[#647775]">
+                  <p className="col-span-3 text-xs text-[#4C6B5B]">
                     Clinician is off on this day.
                   </p>
                 ) : (
@@ -413,10 +413,10 @@ export function AdminAppointmentsClient() {
                         onClick={() => setRescheduleTime(slot.time)}
                         className={`rounded-sm border px-2 py-1.5 font-mono text-[11px] ${
                           slot.status === 'selected'
-                            ? 'border-[#164B4F] bg-[#164B4F] text-white'
+                            ? 'border-[#2E7D5B] bg-[#2E7D5B] text-white'
                             : open
-                            ? 'border-[#B8CCC5] bg-white text-[#183234]'
-                            : 'cursor-not-allowed border-[#DCE5E1] bg-[#E8F1EE] text-[#647775] line-through'
+                            ? 'border-[#A7D3B1] bg-white text-[#163626]'
+                            : 'cursor-not-allowed border-[#C7E0CC] bg-[#E1F2E4] text-[#4C6B5B] line-through'
                         }`}
                       >
                         {slot.label}
@@ -429,7 +429,7 @@ export function AdminAppointmentsClient() {
               <button
                 type="button"
                 onClick={handleAdminReschedule}
-                className="mt-4 inline-flex h-9 w-full items-center justify-center rounded-sm bg-[#164B4F] text-xs font-medium text-white hover:bg-[#103A3D]"
+                className="mt-4 inline-flex h-9 w-full items-center justify-center rounded-sm bg-[#2E7D5B] text-xs font-medium text-white hover:bg-[#236247]"
               >
                 Apply Reschedule
               </button>

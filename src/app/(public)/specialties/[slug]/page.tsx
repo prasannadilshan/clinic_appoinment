@@ -42,44 +42,44 @@ export default async function SpecialtyDetailPage({
 
   return (
     <div>
-      <section className="border-b border-[#DCE5E1] bg-white py-12 sm:py-16">
+      <section className="border-b border-[#C7E0CC] bg-white py-12 sm:py-16">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-6">
-            <nav aria-label="Breadcrumb" className="mb-4 text-xs text-[#647775]">
-              <Link href="/" className="hover:text-[#164B4F]">Home</Link>
+            <nav aria-label="Breadcrumb" className="mb-4 text-xs text-[#4C6B5B]">
+              <Link href="/" className="hover:text-[#2E7D5B]">Home</Link>
               <span className="mx-2">/</span>
-              <Link href="/specialties" className="hover:text-[#164B4F]">Specialties</Link>
+              <Link href="/specialties" className="hover:text-[#2E7D5B]">Specialties</Link>
               <span className="mx-2">/</span>
-              <span className="font-medium text-[#183234]">{specialty.name}</span>
+              <span className="font-medium text-[#163626]">{specialty.name}</span>
             </nav>
 
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#164B4F] uppercase">
+            <p className="text-xs font-semibold tracking-[0.14em] text-[#2E7D5B] uppercase">
               {specialty.wingName}
             </p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#183234] sm:text-4xl">
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#163626] sm:text-4xl">
               {specialty.name}
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-[#647775]">
+            <p className="mt-4 text-base leading-relaxed text-[#4C6B5B]">
               {specialty.fullDescription}
             </p>
 
-            <div className="mt-5 rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] p-4 text-sm text-[#183234]">
-              <p className="text-xs font-semibold tracking-wider text-[#164B4F] uppercase">
+            <div className="mt-5 rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] p-4 text-sm text-[#163626]">
+              <p className="text-xs font-semibold tracking-wider text-[#2E7D5B] uppercase">
                 Consultation Approach
               </p>
-              <p className="mt-1 text-sm text-[#647775]">{specialty.clinicalApproach}</p>
+              <p className="mt-1 text-sm text-[#4C6B5B]">{specialty.clinicalApproach}</p>
             </div>
 
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href={`/appointments/book?specialty=${specialty.slug}`}
-                className="inline-flex h-11 items-center justify-center rounded-sm bg-[#164B4F] px-6 text-sm font-medium text-white transition-colors hover:bg-[#103A3D]"
+                className="inline-flex h-11 items-center justify-center rounded-sm bg-[#2E7D5B] px-6 text-sm font-medium text-white transition-colors hover:bg-[#236247]"
               >
                 Book {specialty.name} Appointment
               </Link>
               <Link
                 href="/doctors"
-                className="inline-flex h-11 items-center justify-center rounded-sm border border-[#DCE5E1] bg-white px-6 text-sm font-medium text-[#183234] hover:border-[#164B4F]"
+                className="inline-flex h-11 items-center justify-center rounded-sm border border-[#C7E0CC] bg-white px-6 text-sm font-medium text-[#163626] hover:border-[#2E7D5B]"
               >
                 All Clinicians
               </Link>
@@ -87,7 +87,7 @@ export default async function SpecialtyDetailPage({
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm border border-[#DCE5E1] bg-[#E8F1EE]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm border border-[#C7E0CC] bg-[#E1F2E4]">
               <Image
                 src={specialty.imageUrl}
                 alt={specialty.imageAlt}
@@ -101,18 +101,18 @@ export default async function SpecialtyDetailPage({
         </div>
       </section>
 
-      <section className="border-b border-[#DCE5E1] bg-[#F7F8F5] py-12">
+      <section className="border-b border-[#C7E0CC] bg-[#F3FAF4] py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-xl font-semibold text-[#183234]">
+          <h2 className="text-xl font-semibold text-[#163626]">
             Outpatient Services &amp; Assessments
           </h2>
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {specialty.servicesOffered.map((service) => (
               <div
                 key={service}
-                className="flex items-start gap-3 rounded-sm border border-[#DCE5E1] bg-white p-4 text-sm text-[#183234]"
+                className="flex items-start gap-3 rounded-sm border border-[#C7E0CC] bg-white p-4 text-sm text-[#163626]"
               >
-                <span className="mt-1.5 h-2 w-2 shrink-0 bg-[#164B4F]" aria-hidden="true" />
+                <span className="mt-1.5 h-2 w-2 shrink-0 bg-[#2E7D5B]" aria-hidden="true" />
                 <span>{service}</span>
               </div>
             ))}
@@ -122,18 +122,18 @@ export default async function SpecialtyDetailPage({
 
       <section className="bg-white py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#DCE5E1] pb-5">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#C7E0CC] pb-5">
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#164B4F] uppercase">
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#2E7D5B] uppercase">
                 Fictional Sample Specialists
               </p>
-              <h2 className="mt-1 text-2xl font-semibold text-[#183234]">
+              <h2 className="mt-1 text-2xl font-semibold text-[#163626]">
                 {specialty.name} Clinicians ({matchingDoctors.length})
               </h2>
             </div>
             <Link
               href={`/appointments/book?specialty=${specialty.slug}`}
-              className="text-sm font-medium text-[#164B4F] hover:underline"
+              className="text-sm font-medium text-[#2E7D5B] hover:underline"
             >
               Schedule in {specialty.name} &rarr;
             </Link>

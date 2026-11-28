@@ -9,7 +9,7 @@ export default function PublicLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col bg-[#F7F8F5] text-[#183234]">
+    <div className="flex min-h-screen flex-col bg-[#F3FAF4] text-[#163626]">
       <DemoNoticeBar />
       <SiteHeader />
       <main className="flex-1">{children}</main>

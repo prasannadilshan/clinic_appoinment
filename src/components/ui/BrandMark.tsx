@@ -17,27 +17,35 @@ export function BrandMark({
       <span
         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border ${
           inverted
-            ? 'border-[#7FA99B] bg-[#164B4F] text-white'
-            : 'border-[#164B4F] bg-[#164B4F] text-white'
+            ? 'border-[#A7E3BF] bg-[#2E7D5B] text-white'
+            : 'border-[#2E7D5B] bg-[#2E7D5B] text-white'
         }`}
         aria-hidden="true"
       >
-        <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-          <path strokeLinecap="square" d="M7 5v14h10" />
-          <path strokeLinecap="square" d="M12 5v9h5" opacity={0.65} />
+        <svg className="h-5 w-5" viewBox="0 0 32 32" fill="none">
+          <path
+            d="M8 7v17h14"
+            stroke="currentColor"
+            strokeWidth={2.5}
+            strokeLinecap="square"
+          />
+          <path
+            d="M14 9c5 0 8.5 3 8.5 8-5 0-8.5-3-8.5-8Z"
+            fill="#A7E3BF"
+          />
         </svg>
       </span>
       <span className="flex flex-col leading-none">
         <span
           className={`text-[15px] font-semibold tracking-[0.14em] ${
-            inverted ? 'text-white' : 'text-[#183234]'
+            inverted ? 'text-white' : 'text-[#163626]'
           }`}
         >
           LUMERA MEDICAL
         </span>
         <span
           className={`mt-1 text-[10px] font-medium tracking-[0.16em] ${
-            inverted ? 'text-[#DCE5E1]' : 'text-[#647775]'
+            inverted ? 'text-[#D1EAD7]' : 'text-[#4C6B5B]'
           }`}
         >
           {subtitle}

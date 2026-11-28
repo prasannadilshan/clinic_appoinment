@@ -91,18 +91,18 @@ export function DoctorDashboardClient() {
   return (
     <div className="space-y-8">
       {/* Doctor Switcher & Header */}
-      <div className="rounded-sm border border-[#DCE5E1] bg-white p-6">
+      <div className="rounded-sm border border-[#C7E0CC] bg-white p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <span className="inline-block rounded-sm bg-[#E8F1EE] px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-[#164B4F] uppercase">
+            <span className="inline-block rounded-sm bg-[#E1F2E4] px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-[#2E7D5B] uppercase">
               Clinician Schedule Portal — Fictional Demo Mode
             </span>
-            <h1 className="mt-2 text-2xl font-semibold text-[#183234] sm:text-3xl">
+            <h1 className="mt-2 text-2xl font-semibold text-[#163626] sm:text-3xl">
               {doctor.name}
             </h1>
-            <p className="mt-1 text-sm text-[#647775]">
+            <p className="mt-1 text-sm text-[#4C6B5B]">
               {doctor.specialtyName} &middot; {doctor.locations[0]} &middot;{' '}
-              <span className="font-medium text-[#183234]">Asia/Colombo</span>
+              <span className="font-medium text-[#163626]">Asia/Colombo</span>
             </p>
           </div>
 
@@ -115,7 +115,7 @@ export function DoctorDashboardClient() {
                 id="doc-switcher"
                 value={doctor.id}
                 onChange={(e) => setSelectedDoctorId(e.target.value)}
-                className="h-10 rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3 text-xs font-medium text-[#183234]"
+                className="h-10 rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3 text-xs font-medium text-[#163626]"
               >
                 {doctors.map((d) => (
                   <option key={d.id} value={d.id}>
@@ -126,14 +126,14 @@ export function DoctorDashboardClient() {
             </div>
             <Link
               href={`/doctors/${doctor.slug}`}
-              className="inline-flex h-10 items-center justify-center rounded-sm border border-[#DCE5E1] bg-white px-4 text-xs font-medium text-[#183234] hover:border-[#164B4F]"
+              className="inline-flex h-10 items-center justify-center rounded-sm border border-[#C7E0CC] bg-white px-4 text-xs font-medium text-[#163626] hover:border-[#2E7D5B]"
             >
               Public Profile
             </Link>
             <button
               type="button"
               onClick={resetDemoData}
-              className="inline-flex h-10 items-center gap-1.5 rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3.5 text-xs font-medium text-[#183234] hover:border-[#164B4F]"
+              className="inline-flex h-10 items-center gap-1.5 rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3.5 text-xs font-medium text-[#163626] hover:border-[#2E7D5B]"
             >
               <ResetIcon className="h-3.5 w-3.5" />
               Reset Demo
@@ -141,7 +141,7 @@ export function DoctorDashboardClient() {
           </div>
         </div>
 
-        <p className="mt-4 border-t border-[#DCE5E1] pt-3 text-xs text-[#647775]">
+        <p className="mt-4 border-t border-[#C7E0CC] pt-3 text-xs text-[#4C6B5B]">
           Availability changes or slot blocks made here immediately reflect inside the public booking flow and doctor directory. No clinical EMR notes or prescribing features are included in this demo.
         </p>
       </div>
@@ -150,27 +150,27 @@ export function DoctorDashboardClient() {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Left: Today & Upcoming */}
         <div className="space-y-6 lg:col-span-7">
-          <section className="rounded-sm border border-[#DCE5E1] bg-white p-6">
-            <div className="mb-4 flex items-center justify-between border-b border-[#DCE5E1] pb-3">
+          <section className="rounded-sm border border-[#C7E0CC] bg-white p-6">
+            <div className="mb-4 flex items-center justify-between border-b border-[#C7E0CC] pb-3">
               <div>
-                <h2 className="text-base font-semibold text-[#183234]">
+                <h2 className="text-base font-semibold text-[#163626]">
                   Today&rsquo;s Schedule ({formatColomboDate(today)})
                 </h2>
-                <p className="text-xs text-[#647775]">
+                <p className="text-xs text-[#4C6B5B]">
                   Sample consultations assigned for today
                 </p>
               </div>
-              <span className="font-mono text-xs font-semibold text-[#164B4F]">
+              <span className="font-mono text-xs font-semibold text-[#2E7D5B]">
                 {todayAppointments.length} Visits
               </span>
             </div>
 
             {todayAppointments.length === 0 ? (
-              <p className="py-4 text-sm text-[#647775]">
+              <p className="py-4 text-sm text-[#4C6B5B]">
                 No sample consultations scheduled for today. Check upcoming visits below or switch clinician above.
               </p>
             ) : (
-              <div className="divide-y divide-[#DCE5E1]">
+              <div className="divide-y divide-[#C7E0CC]">
                 {todayAppointments.map((apt) => (
                   <div
                     key={apt.id}
@@ -178,15 +178,15 @@ export function DoctorDashboardClient() {
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-semibold text-[#164B4F]">
+                        <span className="font-mono text-xs font-semibold text-[#2E7D5B]">
                           {formatSlotTime12h(apt.time)}
                         </span>
                         <StatusBadge status={apt.status} />
                       </div>
-                      <p className="mt-1 text-sm font-medium text-[#183234]">
+                      <p className="mt-1 text-sm font-medium text-[#163626]">
                         {apt.patientName}
                       </p>
-                      <p className="text-xs text-[#647775]">
+                      <p className="text-xs text-[#4C6B5B]">
                         {apt.consultationType} &middot; {apt.reason ?? 'Outpatient consultation'}
                       </p>
                     </div>
@@ -196,7 +196,7 @@ export function DoctorDashboardClient() {
                         <button
                           type="button"
                           onClick={() => updateAppointmentStatus(apt.id, 'Completed')}
-                          className="rounded-sm border border-[#164B4F] bg-white px-2.5 py-1 text-xs font-medium text-[#164B4F] hover:bg-[#E8F1EE]"
+                          className="rounded-sm border border-[#2E7D5B] bg-white px-2.5 py-1 text-xs font-medium text-[#2E7D5B] hover:bg-[#E1F2E4]"
                         >
                           Mark Completed
                         </button>
@@ -205,7 +205,7 @@ export function DoctorDashboardClient() {
                         <button
                           type="button"
                           onClick={() => updateAppointmentStatus(apt.id, 'Confirmed')}
-                          className="rounded-sm bg-[#164B4F] px-2.5 py-1 text-xs font-medium text-white"
+                          className="rounded-sm bg-[#2E7D5B] px-2.5 py-1 text-xs font-medium text-white"
                         >
                           Confirm
                         </button>
@@ -217,25 +217,25 @@ export function DoctorDashboardClient() {
             )}
           </section>
 
-          <section className="rounded-sm border border-[#DCE5E1] bg-white p-6">
-            <div className="mb-4 flex items-center justify-between border-b border-[#DCE5E1] pb-3">
-              <h2 className="text-base font-semibold text-[#183234]">
+          <section className="rounded-sm border border-[#C7E0CC] bg-white p-6">
+            <div className="mb-4 flex items-center justify-between border-b border-[#C7E0CC] pb-3">
+              <h2 className="text-base font-semibold text-[#163626]">
                 Upcoming Consultations ({upcomingAppointments.length})
               </h2>
             </div>
 
             {upcomingAppointments.length === 0 ? (
-              <p className="text-sm text-[#647775]">No upcoming sample bookings found.</p>
+              <p className="text-sm text-[#4C6B5B]">No upcoming sample bookings found.</p>
             ) : (
-              <div className="divide-y divide-[#DCE5E1]">
+              <div className="divide-y divide-[#C7E0CC]">
                 {upcomingAppointments.map((apt) => (
                   <div
                     key={apt.id}
                     className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm"
                   >
                     <div>
-                      <p className="font-medium text-[#183234]">{apt.patientName}</p>
-                      <p className="text-xs text-[#647775]">
+                      <p className="font-medium text-[#163626]">{apt.patientName}</p>
+                      <p className="text-xs text-[#4C6B5B]">
                         {formatColomboDate(apt.date)} &middot;{' '}
                         <span className="font-mono">{formatSlotTime12h(apt.time)}</span> &middot;{' '}
                         {apt.consultationType}
@@ -262,11 +262,11 @@ export function DoctorDashboardClient() {
 
         {/* Right: Weekly Availability & Blocked Slots */}
         <div className="space-y-6 lg:col-span-5">
-          <section className="rounded-sm border border-[#DCE5E1] bg-white p-6">
-            <h2 className="text-base font-semibold text-[#183234]">
+          <section className="rounded-sm border border-[#C7E0CC] bg-white p-6">
+            <h2 className="text-base font-semibold text-[#163626]">
               Weekly Working Days
             </h2>
-            <p className="mt-1 text-xs text-[#647775]">
+            <p className="mt-1 text-xs text-[#4C6B5B]">
               Toggle active clinic days (updates booking calendar live).
             </p>
 
@@ -281,8 +281,8 @@ export function DoctorDashboardClient() {
                     onClick={() => toggleWorkingDay(day)}
                     className={`rounded-sm border px-3 py-1.5 text-xs font-medium transition-colors ${
                       active
-                        ? 'border-[#164B4F] bg-[#164B4F] text-white'
-                        : 'border-[#DCE5E1] bg-[#F7F8F5] text-[#647775] hover:border-[#164B4F]'
+                        ? 'border-[#2E7D5B] bg-[#2E7D5B] text-white'
+                        : 'border-[#C7E0CC] bg-[#F3FAF4] text-[#4C6B5B] hover:border-[#2E7D5B]'
                     }`}
                   >
                     {day}
@@ -291,34 +291,34 @@ export function DoctorDashboardClient() {
               })}
             </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#DCE5E1] pt-4 text-xs">
+            <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#C7E0CC] pt-4 text-xs">
               <div>
-                <span className="text-[#647775]">Hours:</span>{' '}
-                <span className="font-mono font-medium text-[#183234]">
+                <span className="text-[#4C6B5B]">Hours:</span>{' '}
+                <span className="font-mono font-medium text-[#163626]">
                   {doctor.schedule.startTime} – {doctor.schedule.endTime}
                 </span>
               </div>
               <div>
-                <span className="text-[#647775]">Slot Length:</span>{' '}
-                <span className="font-mono font-medium text-[#183234]">
+                <span className="text-[#4C6B5B]">Slot Length:</span>{' '}
+                <span className="font-mono font-medium text-[#163626]">
                   {doctor.schedule.slotDurationMinutes} mins
                 </span>
               </div>
             </div>
           </section>
 
-          <section className="rounded-sm border border-[#DCE5E1] bg-white p-6">
-            <h2 className="text-base font-semibold text-[#183234]">
+          <section className="rounded-sm border border-[#C7E0CC] bg-white p-6">
+            <h2 className="text-base font-semibold text-[#163626]">
               Block / Unblock Specific Time Slots
             </h2>
-            <p className="mt-1 text-xs text-[#647775]">
+            <p className="mt-1 text-xs text-[#4C6B5B]">
               Select a date to toggle clinical holds or ward round blocks.
             </p>
 
             <div className="mt-4">
               <label
                 htmlFor="doc-block-date"
-                className="mb-1.5 block text-xs font-semibold text-[#183234]"
+                className="mb-1.5 block text-xs font-semibold text-[#163626]"
               >
                 Schedule Date
               </label>
@@ -328,13 +328,13 @@ export function DoctorDashboardClient() {
                 min={today}
                 value={manageDate}
                 onChange={(e) => e.target.value && setManageDate(e.target.value)}
-                className="h-10 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3 text-sm text-[#183234]"
+                className="h-10 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3 text-sm text-[#163626]"
               />
             </div>
 
             <div className="mt-4">
               {slotsForManageDate.length === 0 ? (
-                <p className="text-xs text-[#647775]">
+                <p className="text-xs text-[#4C6B5B]">
                   Clinician is off on {formatColomboDate(manageDate)}.
                 </p>
               ) : (
@@ -361,10 +361,10 @@ export function DoctorDashboardClient() {
                           isBlocked
                             ? 'border-[#842C2C] bg-[#FBECEC] font-medium text-[#842C2C]'
                             : isBooked
-                            ? 'cursor-not-allowed border-[#DCE5E1] bg-[#E8F1EE] text-[#164B4F]'
+                            ? 'cursor-not-allowed border-[#C7E0CC] bg-[#E1F2E4] text-[#2E7D5B]'
                             : isPast
-                            ? 'cursor-not-allowed border-[#DCE5E1] bg-[#F7F8F5] text-[#9EB0AC]'
-                            : 'border-[#B8CCC5] bg-white text-[#183234] hover:border-[#164B4F]'
+                            ? 'cursor-not-allowed border-[#C7E0CC] bg-[#F3FAF4] text-[#8FB39B]'
+                            : 'border-[#A7D3B1] bg-white text-[#163626] hover:border-[#2E7D5B]'
                         }`}
                       >
                         <span className="block font-mono">{slot.label}</span>
@@ -385,11 +385,11 @@ export function DoctorDashboardClient() {
             </div>
           </section>
 
-          <section className="rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] p-5 text-xs">
-            <h2 className="font-semibold text-[#183234]">
+          <section className="rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] p-5 text-xs">
+            <h2 className="font-semibold text-[#163626]">
               Account Information (Fictional Profile)
             </h2>
-            <p className="mt-1.5 text-[#647775]">
+            <p className="mt-1.5 text-[#4C6B5B]">
               {doctor.qualifications} &middot; Languages: {doctor.languages.join(', ')}
             </p>
           </section>

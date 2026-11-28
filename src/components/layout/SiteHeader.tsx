@@ -35,7 +35,7 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#DCE5E1] bg-white">
+    <header className="sticky top-0 z-40 border-b border-[#C7E0CC] bg-white">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <BrandMark />
 
@@ -48,14 +48,14 @@ export function SiteHeader() {
                 href={item.href}
                 className={`relative py-2 text-sm font-medium transition-colors ${
                   active
-                    ? 'text-[#164B4F]'
-                    : 'text-[#647775] hover:text-[#183234]'
+                    ? 'text-[#2E7D5B]'
+                    : 'text-[#4C6B5B] hover:text-[#163626]'
                 }`}
               >
                 {item.label}
                 {active && (
                   <span
-                    className="absolute inset-x-0 -bottom-[1px] h-0.5 bg-[#164B4F]"
+                    className="absolute inset-x-0 -bottom-[1px] h-0.5 bg-[#2E7D5B]"
                     aria-hidden="true"
                   />
                 )}
@@ -67,13 +67,13 @@ export function SiteHeader() {
         <div className="hidden items-center gap-3 lg:flex">
           <Link
             href="/login"
-            className="inline-flex h-10 items-center justify-center rounded-sm border border-[#DCE5E1] bg-white px-4 text-sm font-medium text-[#183234] transition-colors hover:border-[#164B4F] hover:text-[#164B4F]"
+            className="inline-flex h-10 items-center justify-center rounded-sm border border-[#C7E0CC] bg-white px-4 text-sm font-medium text-[#163626] transition-colors hover:border-[#2E7D5B] hover:text-[#2E7D5B]"
           >
             Patient Portal
           </Link>
           <Link
             href="/appointments/book"
-            className="inline-flex h-10 items-center justify-center rounded-sm bg-[#164B4F] px-5 text-sm font-medium text-white transition-colors hover:bg-[#103A3D]"
+            className="inline-flex h-10 items-center justify-center rounded-sm bg-[#2E7D5B] px-5 text-sm font-medium text-white transition-colors hover:bg-[#236247]"
           >
             Book Appointment
           </Link>
@@ -85,7 +85,7 @@ export function SiteHeader() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation-drawer"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#DCE5E1] bg-white text-[#183234] lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#C7E0CC] bg-white text-[#163626] lg:hidden"
         >
           {mobileOpen ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
         </button>
@@ -94,7 +94,7 @@ export function SiteHeader() {
       {mobileOpen && (
         <div
           id="mobile-navigation-drawer"
-          className="border-t border-[#DCE5E1] bg-white px-4 pb-6 pt-4 lg:hidden"
+          className="border-t border-[#C7E0CC] bg-white px-4 pb-6 pt-4 lg:hidden"
         >
           <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
             {NAV_ITEMS.map((item) => {
@@ -105,8 +105,8 @@ export function SiteHeader() {
                   href={item.href}
                   className={`rounded-sm px-3 py-2.5 text-base font-medium ${
                     active
-                      ? 'bg-[#E8F1EE] text-[#164B4F]'
-                      : 'text-[#183234] hover:bg-[#F7F8F5]'
+                      ? 'bg-[#E1F2E4] text-[#2E7D5B]'
+                      : 'text-[#163626] hover:bg-[#F3FAF4]'
                   }`}
                 >
                   {item.label}
@@ -115,16 +115,16 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <div className="mt-5 grid grid-cols-1 gap-2.5 border-t border-[#DCE5E1] pt-5 sm:grid-cols-2">
+          <div className="mt-5 grid grid-cols-1 gap-2.5 border-t border-[#C7E0CC] pt-5 sm:grid-cols-2">
             <Link
               href="/login"
-              className="inline-flex h-11 items-center justify-center rounded-sm border border-[#DCE5E1] bg-white px-4 text-sm font-medium text-[#183234]"
+              className="inline-flex h-11 items-center justify-center rounded-sm border border-[#C7E0CC] bg-white px-4 text-sm font-medium text-[#163626]"
             >
               Patient Portal
             </Link>
             <Link
               href="/appointments/book"
-              className="inline-flex h-11 items-center justify-center rounded-sm bg-[#164B4F] px-4 text-sm font-medium text-white"
+              className="inline-flex h-11 items-center justify-center rounded-sm bg-[#2E7D5B] px-4 text-sm font-medium text-white"
             >
               Book Appointment
             </Link>

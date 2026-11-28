@@ -11,10 +11,10 @@ export default function AdminServicesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs font-semibold tracking-[0.14em] text-[#164B4F] uppercase">
+        <p className="text-xs font-semibold tracking-[0.14em] text-[#2E7D5B] uppercase">
           Department Catalogue (Sample Data)
         </p>
-        <h1 className="mt-1 text-2xl font-semibold text-[#183234]">
+        <h1 className="mt-1 text-2xl font-semibold text-[#163626]">
           Outpatient Clinical Services ({CLINIC_SERVICES.length})
         </h1>
       </div>
@@ -25,29 +25,29 @@ export default function AdminServicesPage() {
           return (
             <article
               key={srv.id}
-              className="rounded-sm border border-[#DCE5E1] bg-white p-5"
+              className="rounded-sm border border-[#C7E0CC] bg-white p-5"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="text-[11px] font-semibold text-[#164B4F] uppercase">
+                  <p className="text-[11px] font-semibold text-[#2E7D5B] uppercase">
                     {spec?.wingName}
                   </p>
-                  <h2 className="mt-1 text-base font-semibold text-[#183234]">
+                  <h2 className="mt-1 text-base font-semibold text-[#163626]">
                     {srv.name}
                   </h2>
                 </div>
-                <span className="font-mono text-sm font-semibold text-[#164B4F]">
+                <span className="font-mono text-sm font-semibold text-[#2E7D5B]">
                   From {formatLkr(srv.baseFeeLkr)}
                 </span>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-[#647775]">
+              <p className="mt-2 text-xs leading-relaxed text-[#4C6B5B]">
                 {srv.description}
               </p>
-              <div className="mt-4 flex items-center justify-between border-t border-[#DCE5E1] pt-3 text-xs text-[#647775]">
+              <div className="mt-4 flex items-center justify-between border-t border-[#C7E0CC] pt-3 text-xs text-[#4C6B5B]">
                 <span>Duration: {srv.durationMinutes} mins &middot; {srv.mode}</span>
                 <Link
                   href={`/specialties/${srv.specialtySlug}`}
-                  className="font-medium text-[#164B4F] hover:underline"
+                  className="font-medium text-[#2E7D5B] hover:underline"
                 >
                   Public Page &rarr;
                 </Link>

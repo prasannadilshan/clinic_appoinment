@@ -90,20 +90,20 @@ export function QuickAppointmentSearch() {
       aria-labelledby="quick-search-heading"
       className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
     >
-      <div className="rounded-sm border border-[#DCE5E1] bg-white p-5 sm:p-7">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-[#DCE5E1] pb-4">
+      <div className="rounded-sm border border-[#C7E0CC] bg-white p-5 sm:p-7">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-[#C7E0CC] pb-4">
           <div>
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#164B4F] uppercase">
+            <p className="text-xs font-semibold tracking-[0.14em] text-[#2E7D5B] uppercase">
               Quick Availability Search
             </p>
             <h2
               id="quick-search-heading"
-              className="mt-1 text-lg font-semibold text-[#183234] sm:text-xl"
+              className="mt-1 text-lg font-semibold text-[#163626] sm:text-xl"
             >
               Find an Open Consultation Slot (Asia/Colombo)
             </h2>
           </div>
-          <p className="text-xs text-[#647775]">
+          <p className="text-xs text-[#4C6B5B]">
             Live sample availability synced with the clinic demo schedule
           </p>
         </div>
@@ -115,7 +115,7 @@ export function QuickAppointmentSearch() {
           <div className="lg:col-span-3">
             <label
               htmlFor="quick-specialty"
-              className="mb-1.5 block text-xs font-medium text-[#183234]"
+              className="mb-1.5 block text-xs font-medium text-[#163626]"
             >
               Select Specialty
             </label>
@@ -123,7 +123,7 @@ export function QuickAppointmentSearch() {
               id="quick-specialty"
               value={selectedSpecialty}
               onChange={(e) => handleSpecialtyChange(e.target.value)}
-              className="h-11 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3 text-sm text-[#183234] focus:border-[#164B4F] focus:bg-white focus:outline-none"
+              className="h-11 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3 text-sm text-[#163626] focus:border-[#2E7D5B] focus:bg-white focus:outline-none"
             >
               <option value="all">All 8 Specialties</option>
               {SPECIALTIES.map((spec) => (
@@ -137,7 +137,7 @@ export function QuickAppointmentSearch() {
           <div className="lg:col-span-4">
             <label
               htmlFor="quick-doctor"
-              className="mb-1.5 block text-xs font-medium text-[#183234]"
+              className="mb-1.5 block text-xs font-medium text-[#163626]"
             >
               Select Doctor
             </label>
@@ -145,7 +145,7 @@ export function QuickAppointmentSearch() {
               id="quick-doctor"
               value={selectedDoctorSlug}
               onChange={(e) => setSelectedDoctorSlug(e.target.value)}
-              className="h-11 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3 text-sm text-[#183234] focus:border-[#164B4F] focus:bg-white focus:outline-none"
+              className="h-11 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3 text-sm text-[#163626] focus:border-[#2E7D5B] focus:bg-white focus:outline-none"
             >
               <option value="all">
                 Any Available Clinician ({doctorsForDropdown.length})
@@ -161,9 +161,9 @@ export function QuickAppointmentSearch() {
           <div className="lg:col-span-3">
             <label
               htmlFor="quick-date"
-              className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-[#183234]"
+              className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-[#163626]"
             >
-              <CalendarIcon className="h-3.5 w-3.5 text-[#164B4F]" />
+              <CalendarIcon className="h-3.5 w-3.5 text-[#2E7D5B]" />
               Preferred Date
             </label>
             <input
@@ -177,14 +177,14 @@ export function QuickAppointmentSearch() {
                   setHasSearched(true);
                 }
               }}
-              className="h-11 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3 text-sm text-[#183234] focus:border-[#164B4F] focus:bg-white focus:outline-none"
+              className="h-11 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3 text-sm text-[#163626] focus:border-[#2E7D5B] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div className="flex items-end lg:col-span-2">
             <button
               type="submit"
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-sm bg-[#164B4F] px-4 text-sm font-medium text-white transition-colors hover:bg-[#103A3D]"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-sm bg-[#2E7D5B] px-4 text-sm font-medium text-white transition-colors hover:bg-[#236247]"
             >
               <SearchIcon className="h-4 w-4" />
               Search Availability
@@ -193,26 +193,26 @@ export function QuickAppointmentSearch() {
         </form>
 
         {hasSearched && (
-          <div className="mt-6 border-t border-[#DCE5E1] pt-6" aria-live="polite">
+          <div className="mt-6 border-t border-[#C7E0CC] pt-6" aria-live="polite">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <p className="text-sm font-semibold text-[#183234]">
+              <p className="text-sm font-semibold text-[#163626]">
                 Showing {searchResults.length} matching clinician
                 {searchResults.length === 1 ? '' : 's'} for{' '}
-                <span className="text-[#164B4F]">
+                <span className="text-[#2E7D5B]">
                   {formatColomboDate(preferredDate)}
                 </span>
               </p>
               <button
                 type="button"
                 onClick={() => setHasSearched(false)}
-                className="text-xs font-medium text-[#647775] underline-offset-4 hover:text-[#183234] hover:underline"
+                className="text-xs font-medium text-[#4C6B5B] underline-offset-4 hover:text-[#163626] hover:underline"
               >
                 Collapse Results
               </button>
             </div>
 
             {searchResults.length === 0 ? (
-              <div className="rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] p-5 text-sm text-[#647775]">
+              <div className="rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] p-5 text-sm text-[#4C6B5B]">
                 No clinicians match the current filter selection. Try choosing &ldquo;All 8 Specialties&rdquo;.
               </div>
             ) : (
@@ -220,25 +220,25 @@ export function QuickAppointmentSearch() {
                 {searchResults.slice(0, 6).map(({ doctor, availableSlots, nextAvailable }) => (
                   <div
                     key={doctor.id}
-                    className="flex flex-col justify-between rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] p-4"
+                    className="flex flex-col justify-between rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] p-4"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <p className="text-xs font-semibold tracking-wider text-[#164B4F] uppercase">
+                        <p className="text-xs font-semibold tracking-wider text-[#2E7D5B] uppercase">
                           {doctor.specialtyName}
                         </p>
-                        <h3 className="text-base font-semibold text-[#183234]">
+                        <h3 className="text-base font-semibold text-[#163626]">
                           <Link href={`/doctors/${doctor.slug}`} className="hover:underline">
                             {doctor.name}
                           </Link>
                         </h3>
-                        <p className="text-xs text-[#647775]">
+                        <p className="text-xs text-[#4C6B5B]">
                           {doctor.locations[0]} &middot; {formatLkr(doctor.consultationFeeLkr)}
                         </p>
                       </div>
                       <Link
                         href={`/doctors/${doctor.slug}`}
-                        className="text-xs font-medium text-[#164B4F] underline-offset-4 hover:underline"
+                        className="text-xs font-medium text-[#2E7D5B] underline-offset-4 hover:underline"
                       >
                         Profile &rarr;
                       </Link>
@@ -247,7 +247,7 @@ export function QuickAppointmentSearch() {
                     <div className="mt-4">
                       {availableSlots.length > 0 ? (
                         <div>
-                          <p className="mb-2 text-xs font-medium text-[#183234]">
+                          <p className="mb-2 text-xs font-medium text-[#163626]">
                             Open times on {formatColomboDate(preferredDate)}:
                           </p>
                           <div className="flex flex-wrap gap-2">
@@ -255,7 +255,7 @@ export function QuickAppointmentSearch() {
                               <Link
                                 key={slot.time}
                                 href={`/appointments/book?specialty=${doctor.specialtySlug}&doctor=${doctor.slug}&date=${preferredDate}&slot=${slot.time}`}
-                                className="inline-flex h-9 items-center rounded-sm border border-[#B8CCC5] bg-white px-3 font-mono text-xs font-medium text-[#164B4F] transition-colors hover:border-[#164B4F] hover:bg-[#164B4F] hover:text-white"
+                                className="inline-flex h-9 items-center rounded-sm border border-[#A7D3B1] bg-white px-3 font-mono text-xs font-medium text-[#2E7D5B] transition-colors hover:border-[#2E7D5B] hover:bg-[#2E7D5B] hover:text-white"
                               >
                                 {slot.label}
                               </Link>
@@ -263,7 +263,7 @@ export function QuickAppointmentSearch() {
                             {availableSlots.length > 6 && (
                               <Link
                                 href={`/appointments/book?specialty=${doctor.specialtySlug}&doctor=${doctor.slug}&date=${preferredDate}`}
-                                className="inline-flex h-9 items-center px-2 text-xs font-medium text-[#164B4F] hover:underline"
+                                className="inline-flex h-9 items-center px-2 text-xs font-medium text-[#2E7D5B] hover:underline"
                               >
                                 +{availableSlots.length - 6} more
                               </Link>
@@ -271,7 +271,7 @@ export function QuickAppointmentSearch() {
                           </div>
                         </div>
                       ) : (
-                        <div className="rounded-sm border border-[#DCE5E1] bg-white p-3 text-xs text-[#647775]">
+                        <div className="rounded-sm border border-[#C7E0CC] bg-white p-3 text-xs text-[#4C6B5B]">
                           <p>
                             No open slots on {formatColomboDate(preferredDate)} (schedule:{' '}
                             {doctor.schedule.workingDays.join(', ')}).
@@ -281,7 +281,7 @@ export function QuickAppointmentSearch() {
                               Next available:{' '}
                               <Link
                                 href={`/appointments/book?specialty=${doctor.specialtySlug}&doctor=${doctor.slug}&date=${nextAvailable.date}&slot=${nextAvailable.time}`}
-                                className="font-semibold text-[#164B4F] underline-offset-4 hover:underline"
+                                className="font-semibold text-[#2E7D5B] underline-offset-4 hover:underline"
                               >
                                 {nextAvailable.label} &rarr;
                               </Link>

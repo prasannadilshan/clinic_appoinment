@@ -97,10 +97,10 @@ export function AdminDoctorsClient() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold tracking-[0.14em] text-[#164B4F] uppercase">
+          <p className="text-xs font-semibold tracking-[0.14em] text-[#2E7D5B] uppercase">
             Clinician Roster (Sample Data)
           </p>
-          <h1 className="mt-1 text-2xl font-semibold text-[#183234]">
+          <h1 className="mt-1 text-2xl font-semibold text-[#163626]">
             Doctor Management ({doctors.length} Clinicians)
           </h1>
         </div>
@@ -108,7 +108,7 @@ export function AdminDoctorsClient() {
         <button
           type="button"
           onClick={() => setShowAddForm((prev) => !prev)}
-          className="inline-flex h-10 items-center justify-center rounded-sm bg-[#164B4F] px-5 text-xs font-medium text-white hover:bg-[#103A3D]"
+          className="inline-flex h-10 items-center justify-center rounded-sm bg-[#2E7D5B] px-5 text-xs font-medium text-white hover:bg-[#236247]"
         >
           {showAddForm ? 'Close Add Form' : '+ Add Sample Doctor'}
         </button>
@@ -116,18 +116,18 @@ export function AdminDoctorsClient() {
 
       {/* Add Sample Doctor Form */}
       {showAddForm && (
-        <section className="rounded-sm border border-[#164B4F] bg-white p-6">
-          <h2 className="text-base font-semibold text-[#183234]">
+        <section className="rounded-sm border border-[#2E7D5B] bg-white p-6">
+          <h2 className="text-base font-semibold text-[#163626]">
             Add Fictional Demo Clinician
           </h2>
-          <p className="mt-1 text-xs text-[#647775]">
+          <p className="mt-1 text-xs text-[#4C6B5B]">
             Adding a doctor immediately makes them selectable in the public Doctor Directory and Booking flow.
           </p>
 
           <form onSubmit={handleCreateDoctor} className="mt-5 space-y-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <label htmlFor="add-doc-name" className="mb-1 block text-xs font-medium text-[#183234]">
+                <label htmlFor="add-doc-name" className="mb-1 block text-xs font-medium text-[#163626]">
                   Doctor Name *
                 </label>
                 <input
@@ -137,19 +137,19 @@ export function AdminDoctorsClient() {
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                   placeholder="Dr. Sample Name"
-                  className="h-10 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3 text-xs"
+                  className="h-10 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3 text-xs"
                 />
               </div>
 
               <div>
-                <label htmlFor="add-doc-spec" className="mb-1 block text-xs font-medium text-[#183234]">
+                <label htmlFor="add-doc-spec" className="mb-1 block text-xs font-medium text-[#163626]">
                   Specialty
                 </label>
                 <select
                   id="add-doc-spec"
                   value={newSpecSlug}
                   onChange={(e) => setNewSpecSlug(e.target.value)}
-                  className="h-10 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3 text-xs"
+                  className="h-10 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3 text-xs"
                 >
                   {SPECIALTIES.map((s) => (
                     <option key={s.id} value={s.slug}>
@@ -160,7 +160,7 @@ export function AdminDoctorsClient() {
               </div>
 
               <div>
-                <label htmlFor="add-doc-fee" className="mb-1 block text-xs font-medium text-[#183234]">
+                <label htmlFor="add-doc-fee" className="mb-1 block text-xs font-medium text-[#163626]">
                   Fee (LKR)
                 </label>
                 <input
@@ -170,12 +170,12 @@ export function AdminDoctorsClient() {
                   step={100}
                   value={newFee}
                   onChange={(e) => setNewFee(Number(e.target.value))}
-                  className="h-10 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3 text-xs"
+                  className="h-10 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3 text-xs"
                 />
               </div>
 
               <div>
-                <label htmlFor="add-doc-exp" className="mb-1 block text-xs font-medium text-[#183234]">
+                <label htmlFor="add-doc-exp" className="mb-1 block text-xs font-medium text-[#163626]">
                   Experience (Years)
                 </label>
                 <input
@@ -185,14 +185,14 @@ export function AdminDoctorsClient() {
                   max={50}
                   value={newExp}
                   onChange={(e) => setNewExp(Number(e.target.value))}
-                  className="h-10 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3 text-xs"
+                  className="h-10 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3 text-xs"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="add-doc-quals" className="mb-1 block text-xs font-medium text-[#183234]">
+                <label htmlFor="add-doc-quals" className="mb-1 block text-xs font-medium text-[#163626]">
                   Fictional Qualifications
                 </label>
                 <input
@@ -200,11 +200,11 @@ export function AdminDoctorsClient() {
                   type="text"
                   value={newQuals}
                   onChange={(e) => setNewQuals(e.target.value)}
-                  className="h-10 w-full rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-3 text-xs"
+                  className="h-10 w-full rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-3 text-xs"
                 />
               </div>
               <div>
-                <span className="mb-1 block text-xs font-medium text-[#183234]">
+                <span className="mb-1 block text-xs font-medium text-[#163626]">
                   Working Days
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -215,8 +215,8 @@ export function AdminDoctorsClient() {
                       onClick={() => setNewDays((prev) => toggleDayInList(prev, day))}
                       className={`rounded-sm border px-2.5 py-1.5 text-xs ${
                         newDays.includes(day)
-                          ? 'border-[#164B4F] bg-[#164B4F] text-white'
-                          : 'border-[#DCE5E1] bg-[#F7F8F5] text-[#647775]'
+                          ? 'border-[#2E7D5B] bg-[#2E7D5B] text-white'
+                          : 'border-[#C7E0CC] bg-[#F3FAF4] text-[#4C6B5B]'
                       }`}
                     >
                       {day}
@@ -229,7 +229,7 @@ export function AdminDoctorsClient() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap gap-2">
                 {(['In-Person', 'Video Consultation'] as ConsultationType[]).map((mode) => (
-                  <label key={mode} className="inline-flex items-center gap-1.5 text-xs text-[#183234]">
+                  <label key={mode} className="inline-flex items-center gap-1.5 text-xs text-[#163626]">
                     <input
                       type="checkbox"
                       checked={newModes.includes(mode)}
@@ -247,7 +247,7 @@ export function AdminDoctorsClient() {
               </div>
               <button
                 type="submit"
-                className="inline-flex h-10 items-center justify-center rounded-sm bg-[#164B4F] px-5 text-xs font-medium text-white"
+                className="inline-flex h-10 items-center justify-center rounded-sm bg-[#2E7D5B] px-5 text-xs font-medium text-white"
               >
                 Save Sample Clinician
               </button>
@@ -258,22 +258,22 @@ export function AdminDoctorsClient() {
 
       {/* Edit Modal / Inline Card */}
       {editingDoc && (
-        <section className="rounded-sm border border-[#164B4F] bg-[#E8F1EE] p-6">
+        <section className="rounded-sm border border-[#2E7D5B] bg-[#E1F2E4] p-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold text-[#183234]">
+            <h2 className="text-base font-semibold text-[#163626]">
               Edit {editingDoc.name}
             </h2>
             <button
               type="button"
               onClick={() => setEditingDoc(null)}
-              className="text-xs font-medium text-[#183234] hover:underline"
+              className="text-xs font-medium text-[#163626] hover:underline"
             >
               Cancel
             </button>
           </div>
           <form onSubmit={handleSaveEdit} className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label htmlFor="ed-fee" className="mb-1 block text-xs font-medium text-[#183234]">
+              <label htmlFor="ed-fee" className="mb-1 block text-xs font-medium text-[#163626]">
                 Consultation Fee (LKR)
               </label>
               <input
@@ -281,11 +281,11 @@ export function AdminDoctorsClient() {
                 type="number"
                 value={editFee}
                 onChange={(e) => setEditFee(Number(e.target.value))}
-                className="h-10 w-full rounded-sm border border-[#B8CCC5] bg-white px-3 text-xs"
+                className="h-10 w-full rounded-sm border border-[#A7D3B1] bg-white px-3 text-xs"
               />
             </div>
             <div>
-              <label htmlFor="ed-exp" className="mb-1 block text-xs font-medium text-[#183234]">
+              <label htmlFor="ed-exp" className="mb-1 block text-xs font-medium text-[#163626]">
                 Experience (Years)
               </label>
               <input
@@ -293,11 +293,11 @@ export function AdminDoctorsClient() {
                 type="number"
                 value={editExp}
                 onChange={(e) => setEditExp(Number(e.target.value))}
-                className="h-10 w-full rounded-sm border border-[#B8CCC5] bg-white px-3 text-xs"
+                className="h-10 w-full rounded-sm border border-[#A7D3B1] bg-white px-3 text-xs"
               />
             </div>
             <div>
-              <span className="mb-1 block text-xs font-medium text-[#183234]">
+              <span className="mb-1 block text-xs font-medium text-[#163626]">
                 Working Days
               </span>
               <div className="flex flex-wrap gap-1">
@@ -308,8 +308,8 @@ export function AdminDoctorsClient() {
                     onClick={() => setEditDays((prev) => toggleDayInList(prev, day))}
                     className={`rounded-sm border px-2 py-1 text-[11px] ${
                       editDays.includes(day)
-                        ? 'border-[#164B4F] bg-[#164B4F] text-white'
-                        : 'border-[#DCE5E1] bg-white text-[#647775]'
+                        ? 'border-[#2E7D5B] bg-[#2E7D5B] text-white'
+                        : 'border-[#C7E0CC] bg-white text-[#4C6B5B]'
                     }`}
                   >
                     {day}
@@ -320,7 +320,7 @@ export function AdminDoctorsClient() {
             <div className="flex flex-wrap items-center justify-between gap-3 sm:col-span-3">
               <div className="flex gap-4">
                 {(['In-Person', 'Video Consultation'] as ConsultationType[]).map((mode) => (
-                  <label key={mode} className="inline-flex items-center gap-1.5 text-xs text-[#183234]">
+                  <label key={mode} className="inline-flex items-center gap-1.5 text-xs text-[#163626]">
                     <input
                       type="checkbox"
                       checked={editModes.includes(mode)}
@@ -338,7 +338,7 @@ export function AdminDoctorsClient() {
               </div>
               <button
                 type="submit"
-                className="inline-flex h-9 items-center justify-center rounded-sm bg-[#164B4F] px-5 text-xs font-medium text-white"
+                className="inline-flex h-9 items-center justify-center rounded-sm bg-[#2E7D5B] px-5 text-xs font-medium text-white"
               >
                 Update Clinician
               </button>
@@ -348,11 +348,11 @@ export function AdminDoctorsClient() {
       )}
 
       {/* Doctors List Table */}
-      <div className="overflow-hidden rounded-sm border border-[#DCE5E1] bg-white">
+      <div className="overflow-hidden rounded-sm border border-[#C7E0CC] bg-white">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[740px] border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-[#DCE5E1] bg-[#F7F8F5] text-[11px] font-semibold text-[#647775] uppercase">
+              <tr className="border-b border-[#C7E0CC] bg-[#F3FAF4] text-[11px] font-semibold text-[#4C6B5B] uppercase">
                 <th className="px-4 py-3">Clinician</th>
                 <th className="px-4 py-3">Specialty</th>
                 <th className="px-4 py-3">Working Days</th>
@@ -361,12 +361,12 @@ export function AdminDoctorsClient() {
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DCE5E1]">
+            <tbody className="divide-y divide-[#C7E0CC]">
               {doctors.map((doc) => (
-                <tr key={doc.id} className={!doc.isActive ? 'bg-[#F7F8F5]/70 opacity-75' : ''}>
+                <tr key={doc.id} className={!doc.isActive ? 'bg-[#F3FAF4]/70 opacity-75' : ''}>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
-                      <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-sm border border-[#DCE5E1]">
+                      <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-sm border border-[#C7E0CC]">
                         <Image
                           src={doc.portraitUrl}
                           alt={doc.portraitAlt}
@@ -376,24 +376,24 @@ export function AdminDoctorsClient() {
                         />
                       </div>
                       <div>
-                        <p className="font-semibold text-[#183234]">{doc.name}</p>
-                        <p className="text-[11px] text-[#647775]">
+                        <p className="font-semibold text-[#163626]">{doc.name}</p>
+                        <p className="text-[11px] text-[#4C6B5B]">
                           {doc.experienceYears} yrs exp &middot; {doc.consultationTypes.join(', ')}
                         </p>
                       </div>
                     </div>
                   </td>
-                  <td className="px-4 py-3 font-medium text-[#164B4F]">{doc.specialtyName}</td>
-                  <td className="px-4 py-3 text-[#183234]">{doc.schedule.workingDays.join(', ')}</td>
-                  <td className="px-4 py-3 font-mono font-medium text-[#183234]">
+                  <td className="px-4 py-3 font-medium text-[#2E7D5B]">{doc.specialtyName}</td>
+                  <td className="px-4 py-3 text-[#163626]">{doc.schedule.workingDays.join(', ')}</td>
+                  <td className="px-4 py-3 font-mono font-medium text-[#163626]">
                     {formatLkr(doc.consultationFeeLkr)}
                   </td>
                   <td className="px-4 py-3">
                     <span
                       className={`inline-flex items-center rounded-sm border px-2 py-0.5 text-[11px] font-medium ${
                         doc.isActive
-                          ? 'border-[#B4CCC4] bg-[#E8F1EE] text-[#164B4F]'
-                          : 'border-[#DCE5E1] bg-[#F7F8F5] text-[#647775]'
+                          ? 'border-[#A7D3B1] bg-[#E1F2E4] text-[#2E7D5B]'
+                          : 'border-[#C7E0CC] bg-[#F3FAF4] text-[#4C6B5B]'
                       }`}
                     >
                       {doc.isActive ? 'Active' : 'Inactive'}
@@ -404,7 +404,7 @@ export function AdminDoctorsClient() {
                       <button
                         type="button"
                         onClick={() => openEdit(doc)}
-                        className="rounded-sm border border-[#DCE5E1] bg-white px-2.5 py-1 text-[11px] font-medium text-[#183234] hover:border-[#164B4F]"
+                        className="rounded-sm border border-[#C7E0CC] bg-white px-2.5 py-1 text-[11px] font-medium text-[#163626] hover:border-[#2E7D5B]"
                       >
                         Edit
                       </button>
@@ -416,7 +416,7 @@ export function AdminDoctorsClient() {
                         className={`rounded-sm border px-2.5 py-1 text-[11px] font-medium ${
                           doc.isActive
                             ? 'border-[#E6C0C0] bg-[#FBECEC] text-[#842C2C]'
-                            : 'border-[#164B4F] bg-[#164B4F] text-white'
+                            : 'border-[#2E7D5B] bg-[#2E7D5B] text-white'
                         }`}
                       >
                         {doc.isActive ? 'Deactivate' : 'Activate'}

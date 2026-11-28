@@ -51,17 +51,17 @@ export function WeeklyAvailabilityCalendar({ doctorSlug }: { doctorSlug: string 
   return (
     <section
       aria-labelledby="weekly-availability-heading"
-      className="rounded-sm border border-[#DCE5E1] bg-white p-5 sm:p-6"
+      className="rounded-sm border border-[#C7E0CC] bg-white p-5 sm:p-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DCE5E1] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#C7E0CC] pb-4">
         <div>
           <h2
             id="weekly-availability-heading"
-            className="text-lg font-semibold text-[#183234]"
+            className="text-lg font-semibold text-[#163626]"
           >
             Weekly Appointment Availability
           </h2>
-          <p className="text-xs text-[#647775]">
+          <p className="text-xs text-[#4C6B5B]">
             All times shown in Sri Lanka local time (Asia/Colombo, UTC+05:30). Slot duration:{' '}
             {doctor.schedule.slotDurationMinutes} minutes.
           </p>
@@ -73,7 +73,7 @@ export function WeeklyAvailabilityCalendar({ doctorSlug }: { doctorSlug: string 
             disabled={weekOffset === 0}
             onClick={() => setWeekOffset((w) => Math.max(0, w - 1))}
             aria-label="Previous 7 days"
-            className="inline-flex h-9 items-center gap-1 rounded-sm border border-[#DCE5E1] bg-white px-3 text-xs font-medium text-[#183234] disabled:cursor-not-allowed disabled:opacity-45 hover:border-[#164B4F]"
+            className="inline-flex h-9 items-center gap-1 rounded-sm border border-[#C7E0CC] bg-white px-3 text-xs font-medium text-[#163626] disabled:cursor-not-allowed disabled:opacity-45 hover:border-[#2E7D5B]"
           >
             <ChevronLeftIcon className="h-4 w-4" />
             Prev Week
@@ -83,7 +83,7 @@ export function WeeklyAvailabilityCalendar({ doctorSlug }: { doctorSlug: string 
             disabled={weekOffset >= 4}
             onClick={() => setWeekOffset((w) => Math.min(4, w + 1))}
             aria-label="Next 7 days"
-            className="inline-flex h-9 items-center gap-1 rounded-sm border border-[#DCE5E1] bg-white px-3 text-xs font-medium text-[#183234] disabled:cursor-not-allowed disabled:opacity-45 hover:border-[#164B4F]"
+            className="inline-flex h-9 items-center gap-1 rounded-sm border border-[#C7E0CC] bg-white px-3 text-xs font-medium text-[#163626] disabled:cursor-not-allowed disabled:opacity-45 hover:border-[#2E7D5B]"
           >
             Next Week
             <ChevronRightIcon className="h-4 w-4" />
@@ -92,23 +92,23 @@ export function WeeklyAvailabilityCalendar({ doctorSlug }: { doctorSlug: string 
       </div>
 
       {/* Accessible Legend — never relies on color alone */}
-      <div className="mt-4 flex flex-wrap gap-4 text-xs text-[#647775]">
+      <div className="mt-4 flex flex-wrap gap-4 text-xs text-[#4C6B5B]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-3 w-3 rounded-xs border border-[#7FA99B] bg-white" aria-hidden="true" />
+          <span className="inline-block h-3 w-3 rounded-xs border border-[#74C69D] bg-white" aria-hidden="true" />
           Open (Selectable)
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-3 w-3 rounded-xs bg-[#164B4F]" aria-hidden="true" />
+          <span className="inline-block h-3 w-3 rounded-xs bg-[#2E7D5B]" aria-hidden="true" />
           Selected
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-3 w-3 rounded-xs border border-[#DCE5E1] bg-[#E8F1EE]" aria-hidden="true" />
+          <span className="inline-block h-3 w-3 rounded-xs border border-[#C7E0CC] bg-[#E1F2E4]" aria-hidden="true" />
           Booked / Blocked (Unavailable)
         </span>
       </div>
 
       {!doctor.isActive ? (
-        <div className="mt-5 rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] p-5 text-sm text-[#647775]">
+        <div className="mt-5 rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] p-5 text-sm text-[#4C6B5B]">
           This clinician profile is currently marked inactive in the demo schedule.
         </div>
       ) : (
@@ -124,25 +124,25 @@ export function WeeklyAvailabilityCalendar({ doctorSlug }: { doctorSlug: string 
                 key={day.date}
                 className={`flex flex-col rounded-sm border p-3 ${
                   isWorking
-                    ? 'border-[#DCE5E1] bg-[#F7F8F5]'
-                    : 'border-[#DCE5E1] bg-[#F7F8F5]/50'
+                    ? 'border-[#C7E0CC] bg-[#F3FAF4]'
+                    : 'border-[#C7E0CC] bg-[#F3FAF4]/50'
                 }`}
               >
-                <div className="border-b border-[#DCE5E1] pb-2">
-                  <p className="text-xs font-semibold text-[#183234]">
+                <div className="border-b border-[#C7E0CC] pb-2">
+                  <p className="text-xs font-semibold text-[#163626]">
                     {day.formatted}
                   </p>
-                  <p className="text-[11px] text-[#647775]">
+                  <p className="text-[11px] text-[#4C6B5B]">
                     {isWorking ? `${openCount} open` : 'Clinic Off'}
                   </p>
                 </div>
 
                 {!isWorking ? (
-                  <p className="py-6 text-center text-xs text-[#647775]">
+                  <p className="py-6 text-center text-xs text-[#4C6B5B]">
                     Not scheduled
                   </p>
                 ) : day.slots.length === 0 ? (
-                  <p className="py-6 text-center text-xs text-[#647775]">
+                  <p className="py-6 text-center text-xs text-[#4C6B5B]">
                     No slots
                   </p>
                 ) : (
@@ -168,10 +168,10 @@ export function WeeklyAvailabilityCalendar({ doctorSlug }: { doctorSlug: string 
                           title={slot.reason}
                           className={`flex items-center justify-between rounded-sm border px-2 py-1.5 text-left font-mono text-[11px] transition-colors ${
                             isSelected
-                              ? 'border-[#164B4F] bg-[#164B4F] font-semibold text-white'
+                              ? 'border-[#2E7D5B] bg-[#2E7D5B] font-semibold text-white'
                               : isAvailable
-                              ? 'border-[#B8CCC5] bg-white text-[#183234] hover:border-[#164B4F] hover:text-[#164B4F]'
-                              : 'cursor-not-allowed border-[#DCE5E1] bg-[#E8F1EE] text-[#647775] line-through'
+                              ? 'border-[#A7D3B1] bg-white text-[#163626] hover:border-[#2E7D5B] hover:text-[#2E7D5B]'
+                              : 'cursor-not-allowed border-[#C7E0CC] bg-[#E1F2E4] text-[#4C6B5B] line-through'
                           }`}
                         >
                           <span>{slot.label}</span>
@@ -196,18 +196,18 @@ export function WeeklyAvailabilityCalendar({ doctorSlug }: { doctorSlug: string 
       )}
 
       {selectedSlot && (
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-sm border border-[#164B4F] bg-[#E8F1EE] p-4">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-sm border border-[#2E7D5B] bg-[#E1F2E4] p-4">
           <div>
-            <p className="text-xs font-semibold tracking-wider text-[#164B4F] uppercase">
+            <p className="text-xs font-semibold tracking-wider text-[#2E7D5B] uppercase">
               Selected Time Slot
             </p>
-            <p className="mt-0.5 text-sm font-semibold text-[#183234]">
+            <p className="mt-0.5 text-sm font-semibold text-[#163626]">
               {doctor.name} — {selectedSlot.label} (Asia/Colombo)
             </p>
           </div>
           <Link
             href={`/appointments/book?specialty=${doctor.specialtySlug}&doctor=${doctor.slug}&date=${selectedSlot.date}&slot=${selectedSlot.time}`}
-            className="inline-flex h-10 items-center justify-center rounded-sm bg-[#164B4F] px-5 text-sm font-medium text-white transition-colors hover:bg-[#103A3D]"
+            className="inline-flex h-10 items-center justify-center rounded-sm bg-[#2E7D5B] px-5 text-sm font-medium text-white transition-colors hover:bg-[#236247]"
           >
             Continue to Booking &rarr;
           </Link>

@@ -40,19 +40,19 @@ export default async function DoctorProfilePage({
 
   return (
     <div>
-      <section className="border-b border-[#DCE5E1] bg-white py-10 sm:py-14">
+      <section className="border-b border-[#C7E0CC] bg-white py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="mb-6 text-xs text-[#647775]">
-            <Link href="/" className="hover:text-[#164B4F]">Home</Link>
+          <nav aria-label="Breadcrumb" className="mb-6 text-xs text-[#4C6B5B]">
+            <Link href="/" className="hover:text-[#2E7D5B]">Home</Link>
             <span className="mx-2">/</span>
-            <Link href="/doctors" className="hover:text-[#164B4F]">Our Doctors</Link>
+            <Link href="/doctors" className="hover:text-[#2E7D5B]">Our Doctors</Link>
             <span className="mx-2">/</span>
-            <span className="font-medium text-[#183234]">{doctor.name}</span>
+            <span className="font-medium text-[#163626]">{doctor.name}</span>
           </nav>
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <div className="relative aspect-[3/4] w-full max-w-sm overflow-hidden rounded-sm border border-[#DCE5E1] bg-[#E8F1EE]">
+              <div className="relative aspect-[3/4] w-full max-w-sm overflow-hidden rounded-sm border border-[#C7E0CC] bg-[#E1F2E4]">
                 <Image
                   src={doctor.portraitUrl}
                   alt={doctor.portraitAlt}
@@ -65,82 +65,82 @@ export default async function DoctorProfilePage({
             </div>
 
             <div className="lg:col-span-8">
-              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#DCE5E1] pb-5">
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#C7E0CC] pb-5">
                 <div>
                   <Link
                     href={`/specialties/${doctor.specialtySlug}`}
-                    className="text-xs font-semibold tracking-[0.14em] text-[#164B4F] uppercase hover:underline"
+                    className="text-xs font-semibold tracking-[0.14em] text-[#2E7D5B] uppercase hover:underline"
                   >
                     {doctor.specialtyName}
                   </Link>
-                  <h1 className="mt-1.5 text-3xl font-semibold tracking-tight text-[#183234] sm:text-4xl">
+                  <h1 className="mt-1.5 text-3xl font-semibold tracking-tight text-[#163626] sm:text-4xl">
                     {doctor.name}
                   </h1>
-                  <p className="mt-1.5 text-sm text-[#647775]">
+                  <p className="mt-1.5 text-sm text-[#4C6B5B]">
                     {doctor.qualifications}
                   </p>
                 </div>
 
-                <div className="rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] px-4 py-3 text-left sm:text-right">
-                  <p className="text-[11px] font-medium text-[#647775] uppercase">
+                <div className="rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] px-4 py-3 text-left sm:text-right">
+                  <p className="text-[11px] font-medium text-[#4C6B5B] uppercase">
                     Consultation Fee
                   </p>
-                  <p className="mt-0.5 font-mono text-xl font-semibold text-[#164B4F]">
+                  <p className="mt-0.5 font-mono text-xl font-semibold text-[#2E7D5B]">
                     {formatLkr(doctor.consultationFeeLkr)}
                   </p>
                 </div>
               </div>
 
-              <p className="mt-5 text-base leading-relaxed text-[#183234]">
+              <p className="mt-5 text-base leading-relaxed text-[#163626]">
                 {doctor.bio}
               </p>
 
-              <dl className="mt-6 grid grid-cols-1 gap-4 rounded-sm border border-[#DCE5E1] bg-[#F7F8F5] p-5 text-sm sm:grid-cols-2">
+              <dl className="mt-6 grid grid-cols-1 gap-4 rounded-sm border border-[#C7E0CC] bg-[#F3FAF4] p-5 text-sm sm:grid-cols-2">
                 <div>
-                  <dt className="text-xs font-semibold text-[#647775] uppercase">
+                  <dt className="text-xs font-semibold text-[#4C6B5B] uppercase">
                     Experience (Sample)
                   </dt>
-                  <dd className="mt-1 font-medium text-[#183234]">
+                  <dd className="mt-1 font-medium text-[#163626]">
                     {doctor.experienceYears} years clinical experience
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-semibold text-[#647775] uppercase">
+                  <dt className="text-xs font-semibold text-[#4C6B5B] uppercase">
                     Languages Spoken
                   </dt>
-                  <dd className="mt-1 font-medium text-[#183234]">
+                  <dd className="mt-1 font-medium text-[#163626]">
                     {doctor.languages.join(', ')}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-semibold text-[#647775] uppercase">
+                  <dt className="text-xs font-semibold text-[#4C6B5B] uppercase">
                     Consultation Locations
                   </dt>
-                  <dd className="mt-1 font-medium text-[#183234]">
+                  <dd className="mt-1 font-medium text-[#163626]">
                     {doctor.locations.join(' · ')}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-semibold text-[#647775] uppercase">
+                  <dt className="text-xs font-semibold text-[#4C6B5B] uppercase">
                     Working Days &amp; Hours
                   </dt>
-                  <dd className="mt-1 font-medium text-[#183234]">
+                  <dd className="mt-1 font-medium text-[#163626]">
                     {doctor.schedule.workingDays.join(', ')} ({doctor.schedule.startTime}–{doctor.schedule.endTime})
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-semibold text-[#647775] uppercase">
+                  <dt className="text-xs font-semibold text-[#4C6B5B] uppercase">
                     Consultation Formats
                   </dt>
-                  <dd className="mt-1 font-medium text-[#183234]">
+                  <dd className="mt-1 font-medium text-[#163626]">
                     {doctor.consultationTypes.join(' · ')}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-semibold text-[#647775] uppercase">
+                  <dt className="text-xs font-semibold text-[#4C6B5B] uppercase">
                     Focus Areas
                   </dt>
-                  <dd className="mt-1 text-[#183234]">
+                  <dd className="mt-1 text-[#163626]">
                     {doctor.focusAreas.join(' · ')}
                   </dd>
                 </div>
@@ -149,11 +149,11 @@ export default async function DoctorProfilePage({
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link
                   href={`/appointments/book?specialty=${doctor.specialtySlug}&doctor=${doctor.slug}`}
-                  className="inline-flex h-11 items-center justify-center rounded-sm bg-[#164B4F] px-6 text-sm font-medium text-white transition-colors hover:bg-[#103A3D]"
+                  className="inline-flex h-11 items-center justify-center rounded-sm bg-[#2E7D5B] px-6 text-sm font-medium text-white transition-colors hover:bg-[#236247]"
                 >
                   Book Appointment with {doctor.name}
                 </Link>
-                <span className="text-xs text-[#647775]">
+                <span className="text-xs text-[#4C6B5B]">
                   Fictional sample clinician profile — for portfolio demonstration only.
                 </span>
               </div>
@@ -162,7 +162,7 @@ export default async function DoctorProfilePage({
         </div>
       </section>
 
-      <section className="bg-[#F7F8F5] py-12 sm:py-14">
+      <section className="bg-[#F3FAF4] py-12 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <WeeklyAvailabilityCalendar doctorSlug={doctor.slug} />
         </div>
